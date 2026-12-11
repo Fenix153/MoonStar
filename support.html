@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Поддержка — MoonStar</title>
+<link rel="stylesheet" href="css/fonts/sfpro.css"><link rel="stylesheet" href="css/phicons/bold/style.css"><link rel="stylesheet" href="css/phicons/fill/style.css"><link rel="stylesheet" href="css/rs-header.css"><link rel="stylesheet" href="css/rs-footer.css"><script defer="" src="js/rs-head.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>.overlay{z-index:200}.toast-wrap{z-index:300}</style></head>
+<body>
+
+    
+    <header>
+        <div class="logo">
+            <a href="/" class="logo-text"><img src="img/logo-crystal.png" alt="" fetchpriority="high"><span class="logo-word">Moon<em>Star</em></span></a>
+        </div>
+        <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/market.html">Маркет</a></li>
+            <li><a href="/support.html">Поддержка</a></li>
+            <li><a href="/cabinet.html">Кабинет</a></li>
+        </ul>
+        <div class="header-actions">
+            <span class="pill violet" id="navBal" style="display:none"></span>
+            <span id="who" style="display:none;font-size:13px;color:var(--mut)"></span>
+            <button class="button" onclick="location.href='/cabinet.html'">Кабинет</button>
+            <a class="button" id="adminBtn" href="/admin.html" style="display:none">Админка</a>
+            <button class="button" id="logout" style="display:none" onclick="try{logout()}catch(e){localStorage.removeItem('nc_token');localStorage.removeItem('nc_admin');location.href='/';}">Выйти</button>
+            <button class="open-ul"><i class="ph-bold ph-list"></i></button>
+        </div>
+    </header>
+    <div style="height:96px"></div>
+    <div class="container" style="padding-bottom:60px;max-width:860px">
+  <div class="section" style="padding:46px 0 10px;text-align:center">
+    <div class="sec-title">Поддержка</div>
+    <div class="sec-sub">Не работает чит, вопрос по оплате — пиши сюда, ответим. Можно прикрепить скрин.</div>
+  </div>
+  <div id="needLogin" class="card" style="display:none;text-align:center"><h3>Войди чтобы писать</h3><p class="hint">Тикеты доступны после входа.</p><a class="btn btn-acc" style="margin-top:12px" href="/cabinet.html">В кабинет</a></div>
+  <div id="supBox" style="display:none">
+    <div class="card"><h3>Новый тикет</h3>
+      <input id="tkSubject" placeholder="Тема (например: не запускается Aura)">
+      <textarea id="tkText" rows="3" placeholder="Опиши проблему..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px"><input id="tkFile" type="file" accept="image/*" style="max-width:220px"><button class="btn btn-acc" style="flex:1" onclick="tkNew()">Создать тикет</button></div>
+    </div>
+    <div class="card" style="margin-top:16px" id="listCard"><h3>Мои тикеты</h3><div id="tkList"></div></div>
+    <div class="card" style="margin-top:16px;display:none" id="threadCard">
+      <h3 id="tkTitle"></h3>
+      <div id="tkMsgs" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto"></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><input id="tkReplyFile" type="file" accept="image/*" style="max-width:220px"><button class="btn btn-sm btn-acc" style="flex:1" onclick="tkReply()">Отправить</button></div>
+      <textarea id="tkReplyText" rows="2" placeholder="Сообщение..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-sm btn-ghost" onclick="tkBack()">← К списку</button><button class="btn btn-sm" id="tkCloseBtn" onclick="tkClose()">Закрыть тикет</button></div>
+    </div>
+  </div>
+</div>
+
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MoonStar</h3>
+                    <p>© 2026 MoonStar. <br> Все права защищены</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Платформа</h3>
+                    <ul>
+                        <li><a href="/">Главная</a></li>
+                        <li><a href="/market.html">Маркет</a></li>
+                        <li><a href="/support.html">Поддержка</a></li>
+                        <li><a href="/cabinet.html">Кабинет</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Аккаунт</h3>
+                    <ul>
+                        <li><a href="/cabinet.html" id="fLogin">Вход</a></li>
+                        <li><a href="/cabinet.html" id="fSignup">Регистрация</a></li>
+                        <li><a href="/cabinet.html" id="fProfile" style="display:none">Профиль</a></li>
+                        <li><a href="#" id="fLogout" style="display:none">Выйти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="https://t.me/Semen_Dlc" target="_blank" rel="noopener">Телеграм</a></li>
+                        <li><a href="https://discord.gg/yu9VMPaAa" target="_blank" rel="noopener">Дискорд</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+
+
+<script>const T=()=>localStorage['getItem']('nc_token');let ME=null,TK_ID=null;function toast(_0x2ed227,_0x415f99){let _0x5830c7=document['querySelector']('.toast-wrap');if(!_0x5830c7){_0x5830c7=document['createElement']('div');_0x5830c7['className']='toast-wrap';document['body']['appendChild'](_0x5830c7);}const _0x1248d0=document['createElement']('div');_0x1248d0['className']='toast\x20'+(_0x415f99||'');_0x1248d0['textContent']=_0x2ed227;_0x1248d0['onclick']=()=>{_0x1248d0['classList']['add']('out');setTimeout(()=>_0x1248d0['remove'](),0x12c);};_0x5830c7['appendChild'](_0x1248d0);setTimeout(()=>{_0x1248d0['classList']['add']('out');setTimeout(()=>_0x1248d0['remove'](),0x12c);},0xdac);}function bgfx(){return;const _0xa274f7=document['getElementById']('bgfx');if(!_0xa274f7)return;const _0x281037=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion:\x20reduce)')['matches'];if(_0x281037)return;const _0x340099=_0xa274f7['getContext']('2d');let _0x52748d,_0x2daa03,_0x27fd47=-0x3e7,_0x25d53b=-0x3e7;const _0x3f1d77=[];function _0x43c770(){_0x52748d=_0xa274f7['width']=innerWidth;_0x2daa03=_0xa274f7['height']=innerHeight;}_0x43c770();addEventListener('resize',_0x43c770);addEventListener('mousemove',_0x4bef52=>{_0x27fd47=_0x4bef52['clientX'];_0x25d53b=_0x4bef52['clientY'];});addEventListener('mouseout',()=>{_0x27fd47=-0x3e7;_0x25d53b=-0x3e7;});for(let _0x4d9f72=0x0;_0x4d9f72<0x46;_0x4d9f72++)_0x3f1d77['push']({'x':Math['random']()*innerWidth,'y':Math['random']()*innerHeight,'vx':(Math['random']()-0.5)*0.4,'vy':(Math['random']()-0.5)*0.4,'r':Math['random']()*1.6+0.4});(function _0x2a47e9(){if(!document['hidden']){_0x340099['clearRect'](0x0,0x0,_0x52748d,_0x2daa03);for(const _0x137e3a of _0x3f1d77){_0x137e3a['x']+=_0x137e3a['vx'];_0x137e3a['y']+=_0x137e3a['vy'];const _0x1268fa=_0x137e3a['x']-_0x27fd47,_0x792cc4=_0x137e3a['y']-_0x25d53b,_0x138ce2=Math['hypot'](_0x1268fa,_0x792cc4);if(_0x138ce2<0x8c&&_0x138ce2>0x1){_0x137e3a['x']+=_0x1268fa/_0x138ce2*0.8;_0x137e3a['y']+=_0x792cc4/_0x138ce2*0.8;}if(_0x137e3a['x']<0x0)_0x137e3a['x']=_0x52748d;if(_0x137e3a['x']>_0x52748d)_0x137e3a['x']=0x0;if(_0x137e3a['y']<0x0)_0x137e3a['y']=_0x2daa03;if(_0x137e3a['y']>_0x2daa03)_0x137e3a['y']=0x0;_0x340099['beginPath']();_0x340099['arc'](_0x137e3a['x'],_0x137e3a['y'],_0x137e3a['r'],0x0,0x7);_0x340099['fillStyle']='rgba(255,255,255,.35)';_0x340099['fill']();}_0x340099['strokeStyle']='rgba(255,255,255,.07)';_0x340099['lineWidth']=0x1;for(let _0x44733a=0x0;_0x44733a<_0x3f1d77['length'];_0x44733a++)for(let _0x116160=_0x44733a+0x1;_0x116160<_0x3f1d77['length'];_0x116160++){const _0x2e66f6=_0x3f1d77[_0x44733a],_0x15a055=_0x3f1d77[_0x116160],_0x3839cf=Math['hypot'](_0x2e66f6['x']-_0x15a055['x'],_0x2e66f6['y']-_0x15a055['y']);if(_0x3839cf<0x82){_0x340099['beginPath']();_0x340099['moveTo'](_0x2e66f6['x'],_0x2e66f6['y']);_0x340099['lineTo'](_0x15a055['x'],_0x15a055['y']);_0x340099['stroke']();}}}requestAnimationFrame(_0x2a47e9);}());}function tkImg(_0x496874){return new Promise((_0x59c146,_0x305794)=>{const _0x2d94ec=new Image();_0x2d94ec['onload']=()=>{const _0x28eb04=Math['min'](0x1,0x3e8/_0x2d94ec['width']);const _0x152f0a=document['createElement']('canvas');_0x152f0a['width']=Math['max'](0x1,Math['round'](_0x2d94ec['width']*_0x28eb04));_0x152f0a['height']=Math['max'](0x1,Math['round'](_0x2d94ec['height']*_0x28eb04));_0x152f0a['getContext']('2d')['drawImage'](_0x2d94ec,0x0,0x0,_0x152f0a['width'],_0x152f0a['height']);URL['revokeObjectURL'](_0x2d94ec['src']);_0x59c146(_0x152f0a['toDataURL']('image/jpeg',0.8));};_0x2d94ec['onerror']=_0x305794;_0x2d94ec['src']=URL['createObjectURL'](_0x496874);});}function tkMsgHtml(_0x47dfbc){const _0x3fe0eb=_0x47dfbc['role']==='admin'?'<span\x20class=\x22pill\x20red\x22>admin</span>':_0x47dfbc['role']==='moder'?'<span\x20class=\x22pill\x20blue\x22>moder</span>':'<span\x20class=\x22pill\x20violet\x22>'+_0x47dfbc['user']+'</span>';return'<div\x20style=\x22background:#0d0d12;border:1px\x20solid\x20var(--line);border-radius:12px;padding:10px\x2012px\x22>'+_0x3fe0eb+'\x20<small\x20style=\x22color:#888\x22>'+new Date(_0x47dfbc['time'])['toLocaleString']('ru-RU')+'</small><div\x20style=\x22margin-top:6px\x22>'+_0x47dfbc['text']+'</div>'+(_0x47dfbc['img']?'<img\x20src=\x22'+_0x47dfbc['img']+'\x22\x20style=\x22max-width:100%;border-radius:10px;margin-top:8px;cursor:zoom-in\x22\x20onclick=\x22window.open(this.src)\x22>':'')+'</div>';}async function init(){try{bgfx();}catch(_0x36176d){}const _0x21e65b=T();if(!_0x21e65b){document['getElementById']('needLogin')['style']['display']='block';return;}try{const _0x18fe6b=await(await fetch('/api/me',{'headers':{'Authorization':'Bearer\x20'+_0x21e65b}}))['json']();if(!_0x18fe6b['user']){document['getElementById']('needLogin')['style']['display']='block';return;}ME=_0x18fe6b['user'];const _0x3934d3=document['getElementById']('navBal');_0x3934d3['style']['display']='inline-block';_0x3934d3['textContent']='Баланс:\x20'+(ME['balance']||0x0)+'₽';}catch(_0x3b9b9b){document['getElementById']('needLogin')['style']['display']='block';return;}document['getElementById']('supBox')['style']['display']='block';loadTickets();}async function loadTickets(){const _0x340908=await fetch('/api/tickets/mine',{'headers':{'Authorization':'Bearer\x20'+T()}});const _0x47955b=await _0x340908['json']();const _0x112d79=document['getElementById']('tkList');document['getElementById']('threadCard')['style']['display']='none';document['getElementById']('listCard')['style']['display']='block';if(!_0x47955b['length']){_0x112d79['innerHTML']='<p\x20class=\x22hint\x22>Тикетов\x20пока\x20нет\x20—\x20создай\x20первый\x20выше.</p>';return;}_0x112d79['innerHTML']=_0x47955b['map'](_0x2ae399=>'<div\x20class=\x22pay-method\x22><span><b>'+_0x2ae399['subject']+'</b><br><small\x20style=\x22color:#888\x22>'+new Date(_0x2ae399['updatedAt'])['toLocaleString']('ru-RU')+'</small></span><span>'+(_0x2ae399['status']==='open'?'<span\x20class=\x22pill\x20yellow\x22>открыт</span>':'<span\x20class=\x22pill\x20violet\x22>закрыт</span>')+'\x20<button\x20class=\x22btn\x20btn-sm\x22\x20onclick=\x22openTicket(\x27'+_0x2ae399['id']+'\x27)\x22>Открыть</button></span></div>')['join']('');}async function tkNew(){const _0x970310=document['getElementById']('tkSubject')['value'],_0x37a14b=document['getElementById']('tkText')['value'];let _0x461c84='';const _0x114e18=document['getElementById']('tkFile')['files'][0x0];if(_0x114e18){try{_0x461c84=await tkImg(_0x114e18);}catch(_0xa5a502){toast('Не\x20смог\x20прочитать\x20фото','err');return;}}const _0x23536d=await fetch('/api/tickets',{'method':'POST','headers':{'Content-Type':'application/json','Authorization':'Bearer\x20'+T()},'body':JSON['stringify']({'subject':_0x970310,'text':_0x37a14b,'img':_0x461c84})});const _0x57e860=await _0x23536d['json']();if(_0x57e860['error']){toast(_0x57e860['error'],'err');return;}toast('Тикет\x20создан.\x20Ответим\x20в\x20ближайшее\x20время.','ok');document['getElementById']('tkSubject')['value']='';document['getElementById']('tkText')['value']='';document['getElementById']('tkFile')['value']='';loadTickets();}async function openTicket(_0x5b7b2d){TK_ID=_0x5b7b2d;const _0x508b2e=await fetch('/api/tickets/'+_0x5b7b2d,{'headers':{'Authorization':'Bearer\x20'+T()}});const _0x3cc7ee=await _0x508b2e['json']();if(_0x3cc7ee['error']){toast(_0x3cc7ee['error'],'err');return;}document['getElementById']('listCard')['style']['display']='none';document['getElementById']('threadCard')['style']['display']='block';document['getElementById']('tkTitle')['textContent']=_0x3cc7ee['ticket']['subject'];document['getElementById']('tkMsgs')['innerHTML']=_0x3cc7ee['msgs']['map'](tkMsgHtml)['join']('');document['getElementById']('tkMsgs')['scrollTop']=0x1869f;document['getElementById']('tkCloseBtn')['style']['display']=_0x3cc7ee['ticket']['status']==='open'?'inline-flex':'none';}function tkBack(){TK_ID=null;document['getElementById']('threadCard')['style']['display']='none';document['getElementById']('listCard')['style']['display']='block';loadTickets();}async function tkReply(){const _0x2e0ee1=document['getElementById']('tkReplyText')['value'];let _0x389e6d='';const _0x13038f=document['getElementById']('tkReplyFile')['files'][0x0];if(_0x13038f){try{_0x389e6d=await tkImg(_0x13038f);}catch(_0x2adbe8){toast('Не\x20смог\x20прочитать\x20фото','err');return;}}const _0x4d96b7=await fetch('/api/tickets/'+TK_ID+'/reply',{'method':'POST','headers':{'Content-Type':'application/json','Authorization':'Bearer\x20'+T()},'body':JSON['stringify']({'text':_0x2e0ee1,'img':_0x389e6d})});const _0x4fefbb=await _0x4d96b7['json']();if(_0x4fefbb['error']){toast(_0x4fefbb['error'],'err');return;}document['getElementById']('tkReplyText')['value']='';document['getElementById']('tkReplyFile')['value']='';openTicket(TK_ID);}async function tkClose(){const _0x393752=await fetch('/api/tickets/'+TK_ID+'/close',{'method':'POST','headers':{'Authorization':'Bearer\x20'+T()}});const _0x2ddeda=await _0x393752['json']();if(_0x2ddeda['error']){toast(_0x2ddeda['error'],'err');return;}toast('Тикет\x20закрыт.','ok');tkBack();}init();</script>
+<script src="js/toast.js"></script></body></html>

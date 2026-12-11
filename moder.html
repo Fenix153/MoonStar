@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Модерка — MoonStar</title><link rel="stylesheet" href="css/fonts/sfpro.css"><link rel="stylesheet" href="css/phicons/bold/style.css"><link rel="stylesheet" href="css/phicons/fill/style.css"><link rel="stylesheet" href="css/rs-header.css"><link rel="stylesheet" href="css/rs-footer.css"><script defer="" src="js/rs-head.js"></script><link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><style>.overlay{z-index:200}.toast-wrap{z-index:300}</style></head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <a href="/" class="logo-text"><img src="img/logo-crystal.png" alt="" fetchpriority="high"><span class="logo-word">Moon<em>Star</em></span></a>
+        </div>
+        <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/market.html">Маркет</a></li>
+            <li><a href="/support.html">Поддержка</a></li>
+            <li><a href="/cabinet.html">Кабинет</a></li>
+        </ul>
+        <div class="header-actions">
+            <span class="pill violet" id="navBal" style="display:none"></span>
+            <span id="who" style="display:none;font-size:13px;color:var(--mut)"></span>
+            <button class="button" onclick="location.href='/cabinet.html'">Кабинет</button>
+            <a class="button" id="adminBtn" href="/admin.html" style="display:none">Админка</a>
+            <button class="button" id="logout" style="display:none" onclick="try{logout()}catch(e){localStorage.removeItem('nc_token');localStorage.removeItem('nc_admin');location.href='/';}">Выйти</button>
+            <button class="open-ul"><i class="ph-bold ph-list"></i></button>
+        </div>
+    </header>
+    <div style="height:96px"></div>
+<script>try{var __l=document['getElementById']('logout');if(__l)__l['style']['display']='inline-flex';}catch(_0x239a6b){}</script>
+
+    <div style="height:96px"></div>
+
+<div class="container">
+<div id="loginBox" class="form"><h2>Вход для модеров</h2><p style="color:#888;font-size:13px">Войди под аккаунтом с рангом moder.</p>
+<input id="l" placeholder="логин"><input id="p" type="password" placeholder="пароль"><button class="btn btn-acc" style="width:100%;margin-top:12px" onclick="login()">Войти</button><div id="e" style="color:#ff5c7a;font-size:13px;margin-top:8px"></div></div>
+<div id="panel" style="display:none">
+<div class="tabs" style="margin-top:16px">
+<button class="tab active" data-t="users">Юзеры</button>
+<button class="tab" data-t="logs">Логи</button>
+<button class="tab" data-t="tickets">Тикеты</button>
+</div>
+<div id="tab-users" class="tabpage"><div class="card"><h3>Пользователи</h3><p class="hint" id="permHint">Баны и удаления включаются админом в настройках. Пока выключено — ты только смотришь.</p><input id="uSearch" placeholder="поиск по логину..." oninput="renderUsers()"><div id="usersBox"></div></div></div>
+<div id="tab-logs" class="tabpage" style="display:none"><div class="card"><h3>Логи</h3><p class="hint">Входы, оплаты, ключи, действия. Последние 200 событий.</p><div id="logsBox"></div></div></div>
+<div id="tab-tickets" class="tabpage" style="display:none"><div class="card"><h3>Тикеты поддержки</h3><p class="hint">Отвечай игрокам, закрывай решенное. Удалять могут только админы.</p>
+<div id="tkList"></div>
+<div id="tkThread" style="display:none">
+<h3 id="tkTitle" style="margin-top:6px"></h3>
+<div id="tkMsgs" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="tkReplyFile" type="file" accept="image/*" style="max-width:220px"><button class="btn btn-sm btn-acc" style="flex:1" onclick="tkReply()">Ответить</button></div>
+<textarea id="tkReplyText" rows="2" placeholder="Ответ..."></textarea>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-sm btn-ghost" onclick="tkBack()">← К списку</button><button class="btn btn-sm" id="tkCloseBtn" onclick="tkClose()">Закрыть</button></div>
+</div></div></div>
+</div>
+</div>
+<div class="overlay" id="modal"><div class="modal">
+<h3 id="mTitle"></h3>
+<p class="hint" id="mText"></p>
+<div style="display:flex;gap:8px;margin-top:14px">
+<button class="btn btn-acc" style="flex:1" id="mOk" onclick="modalSubmit()">OK</button>
+<button class="btn btn-ghost" onclick="closeModal()">Отмена</button>
+</div>
+</div></div>
+<script>let USERS=[],LOGS=[],TKS=[],ME=null,CANBAN=![];const H=()=>({'Content-Type':'application/json','Authorization':'Bearer\x20'+localStorage['getItem']('nc_admin')});function toast(_0x504f8e,_0x55e0a){let _0x2d7672=document['querySelector']('.toast-wrap');if(!_0x2d7672){_0x2d7672=document['createElement']('div');_0x2d7672['className']='toast-wrap';document['body']['appendChild'](_0x2d7672);}const _0x5d433d=document['createElement']('div');_0x5d433d['className']='toast\x20'+(_0x55e0a||'');_0x5d433d['textContent']=_0x504f8e;_0x5d433d['onclick']=()=>{_0x5d433d['classList']['add']('out');setTimeout(()=>_0x5d433d['remove'](),0x12c);};_0x2d7672['appendChild'](_0x5d433d);setTimeout(()=>{_0x5d433d['classList']['add']('out');setTimeout(()=>_0x5d433d['remove'](),0x12c);},0xdac);}function logout(){localStorage['removeItem']('nc_admin');location['href']='/';}async function login(){const _0x234d34=document['getElementById']('l')['value'],_0x10e3b4=document['getElementById']('p')['value'];const _0xb0d6f0=await fetch('/api/login',{'method':'POST','headers':{'Content-Type':'application/json'},'body':JSON['stringify']({'login':_0x234d34,'password':_0x10e3b4})});const _0xe0bd11=await _0xb0d6f0['json']();if(_0xe0bd11['error']||_0xe0bd11['user']['role']==='user'){document['getElementById']('e')['textContent']=_0xe0bd11['error']||'Нет\x20доступа';return;}localStorage['setItem']('nc_admin',_0xe0bd11['token']);location['href']=_0xe0bd11['user']['role']==='admin'?'/admin.html':'/moder.html';}async function boot(){const _0x262249=localStorage['getItem']('nc_admin');if(!_0x262249)return;try{const _0x5be436=await(await fetch('/api/me',{'headers':{'Authorization':'Bearer\x20'+_0x262249}}))['json']();if(!_0x5be436['user']){location['href']='/';return;}if(_0x5be436['user']['role']==='admin'){location['href']='/admin.html';return;}if(_0x5be436['user']['role']!=='moder'){location['href']='/';return;}ME=_0x5be436['user'];}catch(_0x480cb1){location['href']='/';return;}document['getElementById']('loginBox')['style']['display']='none';document['getElementById']('panel')['style']['display']='block';document['getElementById']('who')['textContent']='Вошел:\x20'+ME['login']+'\x20•\x20moder\x20•\x20UUID\x20'+ME['uuid'];await reloadAll();}document['querySelectorAll']('.tab')['forEach'](_0x312f97=>_0x312f97['onclick']=()=>{document['querySelectorAll']('.tab')['forEach'](_0x40e75a=>_0x40e75a['classList']['remove']('active'));_0x312f97['classList']['add']('active');document['querySelectorAll']('.tabpage')['forEach'](_0x3a837f=>_0x3a837f['style']['display']='none');document['getElementById']('tab-'+_0x312f97['dataset']['t'])['style']['display']='block';});async function reloadAll(){const [_0x5ad8a1,_0x10eb90,_0xcdaf9c,_0x31c44d]=await Promise['all']([fetch('/api/admin/users',{'headers':H()})['then'](_0x337bc8=>_0x337bc8['json']()),fetch('/api/admin/logs',{'headers':H()})['then'](_0x2ad260=>_0x2ad260['json']()),fetch('/api/settings')['then'](_0x45121b=>_0x45121b['json']()),fetch('/api/staff/tickets',{'headers':H()})['then'](_0x57cc93=>_0x57cc93['json']())]);USERS=_0x5ad8a1;LOGS=_0x10eb90;TKS=_0x31c44d;CANBAN=_0xcdaf9c['moderCanBan']===!![];document['getElementById']('permHint')['textContent']=CANBAN?'Админ\x20разрешил:\x20можешь\x20банить\x20и\x20удалять\x20обычных\x20юзеров.\x20Модеров\x20и\x20админов\x20трогать\x20нельзя.':'Баны\x20и\x20удаления\x20выключены\x20админом.\x20Пока\x20ты\x20только\x20смотришь\x20юзеров\x20и\x20логи.';renderUsers();renderLogs();renderTks();}function subTxt(_0x16a1ec){if(!_0x16a1ec||_0x16a1ec<Date['now']())return'<span\x20class=\x22pill\x20red\x22>нет</span>';const _0x14856f=Math['ceil']((_0x16a1ec-Date['now']())/0x5265c00);return _0x14856f>0x3e8?'<span\x20class=\x22pill\x20green\x22>LIFETIME</span>':'<span\x20class=\x22pill\x20green\x22>'+_0x14856f+'\x20дн.</span>';}function renderUsers(){const _0x9a1ea2=(document['getElementById']('uSearch')['value']||'')['toLowerCase']();const _0x2fc8a3=USERS['filter'](_0x7d4973=>_0x7d4973['login']['toLowerCase']()['includes'](_0x9a1ea2));document['getElementById']('usersBox')['innerHTML']='<table><tr><th>№</th><th>Логин</th><th>Ранг</th><th>Подписка</th><th>Бан</th><th>Действия</th></tr>'+_0x2fc8a3['map'](_0x392b0c=>{const _0x5a7d89=CANBAN&&_0x392b0c['role']==='user';const _0x486182=_0x5a7d89?'<button\x20class=\x22btn\x20btn-sm\x22\x20onclick=\x22banU(\x27'+_0x392b0c['login']+'\x27,'+!_0x392b0c['banned']+')\x22>'+(_0x392b0c['banned']?'Разбан':'Бан')+'</button>\x20<button\x20class=\x22btn\x20btn-sm\x22\x20onclick=\x22delUserModal(\x27'+_0x392b0c['login']+'\x27)\x22>Удалить</button>':'<span\x20style=\x22color:#666;font-size:12px\x22>—</span>';const _0x82ddd2=_0x392b0c['role']==='admin'?'<span\x20class=\x22pill\x20red\x22>admin</span>':_0x392b0c['role']==='moder'?'<span\x20class=\x22pill\x20blue\x22>moder</span>':'<span\x20class=\x22pill\x20violet\x22>user</span>';return'<tr><td><b>#'+(_0x392b0c['num']||'—')+'</b></td><td><b>'+_0x392b0c['login']+'</b></td><td>'+_0x82ddd2+'</td><td>'+subTxt(_0x392b0c['subUntil'])+'</td><td>'+(_0x392b0c['banned']?'<span\x20class=\x22pill\x20red\x22>BAN</span>':'<span\x20class=\x22pill\x20green\x22>ok</span>')+'</td><td>'+_0x486182+'</td></tr>';})['join']('')+'</table>';}function renderLogs(){if(!LOGS['length']){document['getElementById']('logsBox')['innerHTML']='<p\x20class=\x22hint\x22>Пока\x20пусто.</p>';return;}document['getElementById']('logsBox')['innerHTML']='<table>'+LOGS['map'](_0x57bb53=>'<tr><td\x20style=\x22white-space:nowrap;color:#888\x22>'+new Date(_0x57bb53['time'])['toLocaleString']('ru-RU')+'</td><td><span\x20class=\x22pill\x20violet\x22>'+_0x57bb53['type']+'</span></td><td>'+_0x57bb53['text']+'</td></tr>')['join']('')+'</table>';}let TK_ID=null;function tkMsgHtml(_0x143128){const _0x3366b3=_0x143128['role']==='admin'?'<span\x20class=\x22pill\x20red\x22>admin</span>':_0x143128['role']==='moder'?'<span\x20class=\x22pill\x20blue\x22>moder</span>':'<span\x20class=\x22pill\x20violet\x22>'+_0x143128['user']+'</span>';return'<div\x20style=\x22background:#0d0d12;border:1px\x20solid\x20var(--line);border-radius:12px;padding:10px\x2012px\x22>'+_0x3366b3+'\x20<small\x20style=\x22color:#888\x22>'+new Date(_0x143128['time'])['toLocaleString']('ru-RU')+'</small><div\x20style=\x22margin-top:6px\x22>'+_0x143128['text']+'</div>'+(_0x143128['img']?'<img\x20src=\x22'+_0x143128['img']+'\x22\x20style=\x22max-width:100%;border-radius:10px;margin-top:8px;cursor:zoom-in\x22\x20onclick=\x22window.open(this.src)\x22>':'')+'</div>';}function tkImg(_0x5b30a5){return new Promise((_0x259e37,_0x552624)=>{const _0x3bc090=new Image();_0x3bc090['onload']=()=>{const _0x12feb0=Math['min'](0x1,0x3e8/_0x3bc090['width']);const _0x12eecd=document['createElement']('canvas');_0x12eecd['width']=Math['max'](0x1,Math['round'](_0x3bc090['width']*_0x12feb0));_0x12eecd['height']=Math['max'](0x1,Math['round'](_0x3bc090['height']*_0x12feb0));_0x12eecd['getContext']('2d')['drawImage'](_0x3bc090,0x0,0x0,_0x12eecd['width'],_0x12eecd['height']);URL['revokeObjectURL'](_0x3bc090['src']);_0x259e37(_0x12eecd['toDataURL']('image/jpeg',0.8));};_0x3bc090['onerror']=_0x552624;_0x3bc090['src']=URL['createObjectURL'](_0x5b30a5);});}function renderTks(){const _0x148e88=document['getElementById']('tkList');document['getElementById']('tkThread')['style']['display']='none';if(!TKS['length']){_0x148e88['innerHTML']='<p\x20class=\x22hint\x22>Тикетов\x20нет.</p>';return;}_0x148e88['innerHTML']=TKS['map'](_0x42c294=>'<div\x20class=\x22pay-method\x22><span><b>'+_0x42c294['subject']+'</b>\x20<small\x20style=\x22color:#888\x22>от\x20'+_0x42c294['user']+'</small><br><small\x20style=\x22color:#888\x22>'+new Date(_0x42c294['updatedAt'])['toLocaleString']('ru-RU')+'</small></span><span>'+(_0x42c294['status']==='open'?'<span\x20class=\x22pill\x20yellow\x22>открыт</span>':'<span\x20class=\x22pill\x20violet\x22>закрыт</span>')+'\x20<button\x20class=\x22btn\x20btn-sm\x22\x20onclick=\x22openTicket(\x27'+_0x42c294['id']+'\x27)\x22>Открыть</button></span></div>')['join']('');}async function openTicket(_0x2cbb1e){TK_ID=_0x2cbb1e;const _0x37d28f=await fetch('/api/tickets/'+_0x2cbb1e,{'headers':H()});const _0x401c9b=await _0x37d28f['json']();if(_0x401c9b['error']){toast(_0x401c9b['error'],'err');return;}document['getElementById']('tkList')['style']['display']='none';document['getElementById']('tkThread')['style']['display']='block';document['getElementById']('tkTitle')['textContent']=_0x401c9b['ticket']['subject']+'\x20(от\x20'+_0x401c9b['ticket']['user']+')';document['getElementById']('tkMsgs')['innerHTML']=_0x401c9b['msgs']['map'](tkMsgHtml)['join']('');document['getElementById']('tkMsgs')['scrollTop']=0x1869f;document['getElementById']('tkCloseBtn')['style']['display']=_0x401c9b['ticket']['status']==='open'?'inline-flex':'none';}function tkBack(){TK_ID=null;document['getElementById']('tkThread')['style']['display']='none';document['getElementById']('tkList')['style']['display']='block';renderTks();}async function tkReply(){const _0x4b74d1=document['getElementById']('tkReplyText')['value'];let _0x552367='';const _0x3db661=document['getElementById']('tkReplyFile')['files'][0x0];if(_0x3db661){try{_0x552367=await tkImg(_0x3db661);}catch(_0x3e6106){toast('Не\x20смог\x20прочитать\x20фото','err');return;}}const _0x2a6aec=await fetch('/api/tickets/'+TK_ID+'/reply',{'method':'POST','headers':H(),'body':JSON['stringify']({'text':_0x4b74d1,'img':_0x552367})});const _0x4a70ef=await _0x2a6aec['json']();if(_0x4a70ef['error']){toast(_0x4a70ef['error'],'err');return;}document['getElementById']('tkReplyText')['value']='';document['getElementById']('tkReplyFile')['value']='';toast('Ответ\x20отправлен.','ok');openTicket(TK_ID);fetch('/api/staff/tickets',{'headers':H()})['then'](_0x5eeff0=>_0x5eeff0['json']())['then'](_0x120ffa=>{TKS=_0x120ffa;})['catch'](()=>{});}async function tkClose(){const _0x540174=await fetch('/api/tickets/'+TK_ID+'/close',{'method':'POST','headers':H()});const _0x452be1=await _0x540174['json']();if(_0x452be1['error']){toast(_0x452be1['error'],'err');return;}toast('Тикет\x20закрыт.','ok');openTicket(TK_ID);fetch('/api/staff/tickets',{'headers':H()})['then'](_0x2ad7fe=>_0x2ad7fe['json']())['then'](_0x49bb92=>{TKS=_0x49bb92;})['catch'](()=>{});}async function banU(_0x248c5b,_0x447d6c){const _0x8105a4=await fetch('/api/admin/ban',{'method':'POST','headers':H(),'body':JSON['stringify']({'login':_0x248c5b,'banned':_0x447d6c})});const _0x4bb3a9=await _0x8105a4['json']();if(_0x4bb3a9['error']){toast(_0x4bb3a9['error'],'err');return;}toast(_0x447d6c?'Забанен:\x20'+_0x248c5b:'Разбанен:\x20'+_0x248c5b,'ok');reloadAll();}let modalOk=null;function openModal(_0x34a64b,_0x332252,_0x3dce05,_0x254c92){document['getElementById']('mTitle')['textContent']=_0x34a64b;document['getElementById']('mText')['textContent']=_0x332252;document['getElementById']('mOk')['textContent']=_0x3dce05||'OK';modalOk=_0x254c92;document['getElementById']('modal')['classList']['add']('show');}function closeModal(){document['getElementById']('modal')['classList']['remove']('show');modalOk=null;}function modalSubmit(){const _0x5adfc5=modalOk;closeModal();if(_0x5adfc5)_0x5adfc5();}function delUserModal(_0x555024){openModal('Удалить\x20аккаунт','Аккаунт\x20'+_0x555024+'\x20будет\x20удален\x20навсегда.\x20Продолжить?','Удалить',async()=>{const _0xa3d5ee=await fetch('/api/admin/delete-user',{'method':'POST','headers':H(),'body':JSON['stringify']({'login':_0x555024})});const _0x493149=await _0xa3d5ee['json']();if(_0x493149['error']){toast(_0x493149['error'],'err');return;}toast('Аккаунт\x20удален:\x20'+_0x555024,'ok');reloadAll();});}document['getElementById']('modal')['addEventListener']('click',_0x2d2a15=>{if(_0x2d2a15['target']['id']==='modal')closeModal();});boot();</script>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MoonStar</h3>
+                    <p>© 2026 MoonStar. <br> Все права защищены</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Платформа</h3>
+                    <ul>
+                        <li><a href="/">Главная</a></li>
+                        <li><a href="/market.html">Маркет</a></li>
+                        <li><a href="/support.html">Поддержка</a></li>
+                        <li><a href="/cabinet.html">Кабинет</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Аккаунт</h3>
+                    <ul>
+                        <li><a href="/cabinet.html" id="fLogin">Вход</a></li>
+                        <li><a href="/cabinet.html" id="fSignup">Регистрация</a></li>
+                        <li><a href="/cabinet.html" id="fProfile" style="display:none">Профиль</a></li>
+                        <li><a href="#" id="fLogout" style="display:none">Выйти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="https://t.me/Semen_Dlc" target="_blank" rel="noopener">Телеграм</a></li>
+                        <li><a href="https://discord.gg/yu9VMPaAa" target="_blank" rel="noopener">Дискорд</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+
+<script src="js/toast.js"></script></body></html>

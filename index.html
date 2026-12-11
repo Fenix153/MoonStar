@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Meta -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="MoonStar &mdash; приватный клиент для Minecraft 26.2: combat-модули, ClickGui с настройками модулей под себя и музыка прямо в игре.">
+    <link rel="canonical" href="https://star.moonstars.workers.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MoonStar — клиент для Minecraft 26.2">
+    <meta property="og:description" content="MoonStar — приватный клиент для Minecraft 26.2: combat-модули, ClickGui и музыка прямо в игре.">
+    <meta property="og:image" content="https://star.moonstars.workers.dev/img/clickgui.jpg">
+    <meta property="og:url" content="https://star.moonstars.workers.dev/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MoonStar — клиент для Minecraft 26.2">
+    <meta name="twitter:description" content="MoonStar — приватный клиент для Minecraft 26.2: combat-модули, ClickGui и музыка прямо в игре.">
+    <meta name="twitter:image" content="https://star.moonstars.workers.dev/img/clickgui.jpg">
+    <script>document.documentElement.classList.add('js');</script>
+    <noscript><style>.js .reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+    <!-- Performance -->
+    <link rel="preload" href="img/logo-crystal.png" as="image" fetchpriority="high">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/rs-rockstar-index.css" data-critical>
+    <link rel="stylesheet" href="css/rs-header.css" data-critical>
+    <link rel="stylesheet" href="css/rs-footer.css">
+    <link rel="stylesheet" href="css/rs-adaptive.css">
+
+    <!-- Phosphor Icons -->
+    <script defer src="js/rs-head.js"></script>
+    <link rel="stylesheet" href="css/phicons/bold/style.css"><link rel="stylesheet" href="css/phicons/fill/style.css">
+    <script defer src="js/auth.js"></script>
+
+    <!-- Title -->
+    <title>MoonStar &mdash; клиент для Minecraft 26.2</title>
+</head>
+<body>
+    <div class="sky" aria-hidden="true">
+        <canvas id="skyCanvas"></canvas>
+        <span class="sky-blob sky-blob-1"></span>
+        <span class="sky-blob sky-blob-2"></span>
+        <span class="sky-moon"></span>
+    </div>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <a href="index.html" class="logo-text">
+                <img src="img/logo-crystal.png" alt="" fetchpriority="high"><span class="logo-word">Moon<em>Star</em></span>
+            </a>
+        </div>
+
+        <ul>
+            <li><a href="index.html" class="is-active">Главная</a></li>
+            <li><a href="purchase.html">Покупка</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+
+        <div class="header-actions">
+            <button onclick="location.href='signup.html'" class="button">Регистрация</button>
+            <button class="open-ul" aria-label="Открыть меню"><i class="ph-bold ph-list"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-copy reveal">
+                <p class="eyebrow"><span class="live-dot"></span>MoonStar &middot; Minecraft 26.2 &middot; приватный клиент</p>
+                <h1>Твой сервер.<br>Твои <span class="mark">правила</span>.</h1>
+                <p class="lead"><strong>MoonStar</strong> &mdash; приватный клиент для Minecraft 26.2: combat-модули, ClickGui с настройками модулей под себя и музыка прямо в игре. Настроил один раз &mdash; и конфиг работает на каждом сервере.</p>
+                <div class="hero-actions">
+                    <a href="purchase.html" class="btn btn-solid">Купить доступ <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="#features" class="btn btn-line">Смотреть возможности</a>
+                </div>
+                <div class="moon-phases" aria-hidden="true"><i class="mphase"></i><i class="mphase"></i><i class="mphase"></i><i class="mphase"></i><i class="mphase"></i><span class="moon-phases-caption">ночные сборки</span></div>
+                <dl class="hero-stats">
+                    <div><dt>150+</dt><dd>игроков</dd></div>
+                    <div><dt>500+</dt><dd>запусков</dd></div>
+                    <div><dt>26.2</dt><dd>версия</dd></div>
+                </dl>
+            </div>
+
+            <div class="hero-demo reveal">
+                <div class="window">
+                    <div class="window-bar">
+                        <span class="window-dots"><i></i><i></i><i></i></span>
+                        <span class="window-title">Игровой ClickGui</span>
+                        <span class="window-state">Minecraft 26.2</span>
+                    </div>
+                    <div class="hero-shot">
+                        <img src="img/clickgui.jpg" alt="Игровой ClickGui MoonStar: меню модулей клиента">
+                        <span class="hero-shot-chip"><i></i>ClickGui &mdash; все модули в одном окне</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strip -->
+        <div class="strip reveal" aria-label="Коротко о клиенте">
+            <span>26.2</span>
+            <span>Fabric</span>
+            <span>ClickGui</span>
+            <span>Моды из коробки</span>
+            <span>Поддержка 24/7</span>
+        </div>
+
+        <!-- Features -->
+        <section class="features" id="features">
+
+            <!-- 02 / compare before-after -->
+            <article class="feature reveal">
+                <div class="feature-copy">
+                    <span class="kicker">01 / Сравнение</span>
+                    <h2>Без клиента и с MoonStar</h2>
+                    <p>Потяните ползунок: слева &mdash; чистая игра, справа &mdash; тот же мир с клиентом. Весь интерфейс MoonStar живёт поверх игры и не перекрывает обзор.</p>
+                    <ul class="tick-list">
+                        <li>Список активных модулей и Keybinds на экране</li>
+                        <li>Cooldowns и эффекты &mdash; всегда перед глазами</li>
+                        <li>Кастомный HUD в фирменной лавандовой теме</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="compare" id="compare" style="--pos:50%">
+                        <img class="compare-img" src="img/game-without-client.jpg" alt="Игра без клиента">
+                        <div class="compare-top">
+                            <img class="compare-img" src="img/game-with-client.jpg" alt="Игра с клиентом MoonStar">
+                        </div>
+                        <div class="compare-line" aria-hidden="true">
+                            <span class="compare-handle">&#8249;&#8250;</span>
+                        </div>
+                        <span class="compare-label compare-label-left">С MoonStar</span>
+                        <span class="compare-label compare-label-right">Без клиента</span>
+                        <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Сравнение: игра без клиента и с клиентом MoonStar">
+                    </div>
+                </div>
+            </article>
+
+            <!-- 03 / music -->
+            <article class="feature feature-flip reveal">
+                <div class="feature-copy">
+                    <span class="kicker">02 / Music</span>
+                    <h2>Музыка под контролем</h2>
+                    <p>Слушайте музыку прямо на сайте &mdash; плеер ниже полностью рабочий: play, пауза, перемотка и следующий трек. В клиенте тот же плеер управляет музыкой с вашего компьютера без alt-tab.</p>
+                    <ul class="tick-list">
+                        <li>Плейлист MoonStar: два трека с обложками, играются прямо здесь</li>
+                        <li>Обложка, прогресс и тайминги трека</li>
+                        <li>Переключение и пауза горячими клавишами</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="track-stack" id="player">
+                        <div class="track-ui track-back" aria-hidden="true">
+                            <div class="track-top">
+                                <img class="track-cover" id="backCover" src="img/music-cover-2.jpg" alt="">
+                                <div class="track-meta"><strong id="backTitle">Только Монику</strong><span id="backArtist">ЦунДере</span></div>
+                                <img class="track-wave" src="img/music tracker/music-bass.svg" alt="">
+                            </div>
+                            <div class="track-progress">
+                                <span class="track-time">0:00</span>
+                                <div class="track-bar"><i style="width:15%"></i></div>
+                                <span class="track-time">--:--</span>
+                            </div>
+                        </div>
+
+                        <div class="track-ui track-front">
+                            <div class="track-top">
+                                <img class="track-cover" id="frontCover" src="img/music-cover-1.jpg" alt="Обложка трека">
+                                <div class="track-meta"><strong id="frontTitle">ВайбКодер</strong><span id="frontArtist">ClaudeGPTopencode</span></div>
+                                <img class="track-wave" src="img/music tracker/bass-new.svg" alt="">
+                            </div>
+                            <div class="track-progress">
+                                <span class="track-time" id="curTime">0:00</span>
+                                <div class="track-bar track-seek" id="seekBar" role="slider" tabindex="0" aria-label="Позиция воспроизведения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="seekFill" style="width:0%"></i></div>
+                                <span class="track-time" id="durTime">--:--</span>
+                            </div>
+                            <div class="track-controls">
+                                <button type="button" class="track-btn" id="repeatBtn" aria-label="Повторять трек"><img src="img/music tracker/music-repeat.svg" alt=""></button>
+                                <div class="track-buttons">
+                                    <button type="button" class="track-btn" id="prevBtn" aria-label="Предыдущий трек"><img src="img/music tracker/music-back.svg" alt=""></button>
+                                    <button type="button" class="track-btn track-play" id="playBtn" aria-label="Слушать трек"><i class="ph-fill ph-play" id="playIcon"></i></button>
+                                    <button type="button" class="track-btn" id="nextBtn" aria-label="Следующий трек"><img src="img/music tracker/music-next.svg" alt=""></button>
+                                </div>
+                                <span class="track-brand">MoonStar Audio</span>
+                            </div>
+                        </div>
+                        <audio id="audioEl" preload="metadata" src="audio/track1.mp3"></audio>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 03 / mods -->
+            <article class="feature reveal">
+                <div class="feature-copy">
+                    <span class="kicker">03 / Mods</span>
+                    <h2>Моды прямо в клиенте</h2>
+                    <p>Добавьте практически любой мод и настройте игру под себя: шейдеры, оптимизация, интерфейс &mdash; всё в одном лаунчере.</p>
+                </div>
+                <div class="feature-visual">
+                    <div class="mod-grid">
+                        <figure class="mod-card">
+                            <img src="img/sodium.webp" alt="">
+                            <figcaption><strong>Sodium</strong><span>Быстрый и совместимый рендер</span></figcaption>
+                        </figure>
+                        <figure class="mod-card">
+                            <img src="img/iris.webp" alt="">
+                            <figcaption><strong>Iris</strong><span>Загрузчик шейдерпаков</span></figcaption>
+                        </figure>
+                        <figure class="mod-card">
+                            <img src="img/lithium.png" alt="">
+                            <figcaption><strong>Lithium</strong><span>Оптимизация игровой логики</span></figcaption>
+                        </figure>
+                        <figure class="mod-card">
+                            <img src="img/sodium-extra.svg" alt="">
+                            <figcaption><strong>Sodium Extra</strong><span>Дополнительные настройки</span></figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </article>
+
+            
+
+            <!-- 05 / servers -->
+            <article class="feature reveal">
+                <div class="feature-copy">
+                    <span class="kicker">04 / Servers</span>
+                    <h2>Лучший клиент на 26.2</h2>
+                    <p>Мы одни из первых перешли на новую версию Minecraft, поэтому у вас полное преимущество над большинством серверов.</p>
+                </div>
+                <div class="feature-visual">
+                    <div class="server-grid">
+                        <figure class="server-card"><img src="img/vontam.png" alt="Сервер Vontam"><figcaption>Vontam</figcaption></figure>
+                        <figure class="server-card"><img src="img/sp.jpg" alt="Сервер SpookyTime"><figcaption>SpookyTime</figcaption></figure>
+                        <figure class="server-card"><img src="img/hw.jpg" alt="Сервер HolyWorld"><figcaption>HolyWorld</figcaption></figure>
+                        <figure class="server-card"><img src="img/rw.jpg" alt="Сервер ReallyWorld"><figcaption>ReallyWorld</figcaption></figure>
+                        <figure class="server-card"><img src="img/hoplite.jpg" alt="Сервер Hoplite"><figcaption>Hoplite</figcaption></figure>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 06 / video -->
+            <article class="feature feature-video reveal">
+                <div class="feature-copy">
+                    <span class="kicker">05 / Video</span>
+                    <h2>Демонстрация</h2>
+                    <p>Посмотрите видео о клиенте и убедитесь в его качестве и преимуществе над другими.</p>
+                </div>
+                <div class="feature-visual">
+                    <div class="video-frame">
+                        <div class="video-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>MoonStar &mdash; демонстрация</span></div>
+                        <div class="video-holder">
+                            <!-- TODO: сюда embed по ссылке на видео, которую пришлёт владелец -->
+                            <div class="video-placeholder">
+                                <span class="video-play" aria-hidden="true"><i class="ph-fill ph-play"></i></span>
+                                <strong>Демонстрация MoonStar</strong>
+                                <span>Видео скоро появится здесь</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta reveal">
+            <div class="cta-copy">
+                <span class="kicker">Готовы?</span>
+                <h2>Соберите клиент под себя</h2>
+                <p>Один аккаунт, все моды и обновления. Начните играть уже сегодня.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="purchase.html" class="btn btn-solid">Выбрать тариф <i class="ph-bold ph-arrow-right"></i></a>
+                <a href="faq.html" class="btn btn-line">Задать вопрос</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <h3>MoonStar</h3>
+                <p>&copy; 2026 MoonStar.<br>Все права защищены</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Платформа</h3>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="purchase.html">Покупка</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Аккаунт</h3>
+                <ul>
+                    <li><a href="signin.html">Вход</a></li>
+                    <li><a href="signup.html">Регистрация</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul>
+                    <li><a href="https://t.me/Semen_Dlc">Телеграм</a></li>
+                    <li><a href="https://discord.gg/yu9VMPaAa">Дискорд</a></li>
+                    <li><a href="https://vk.com/rockstarclient">ВКонтакте</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Соглашения</h3>
+                <ul>
+                    <li><a href="license.html">Лицензионное соглашение</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var items = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                items.forEach(function (el) { el.classList.add('is-visible'); });
+                return;
+            }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            items.forEach(function (el) { io.observe(el); });
+        })();
+    </script>
+    <script>
+        (function () {
+            var c = document.getElementById('compare');
+            if (!c) return;
+            var r = c.querySelector('.compare-range');
+            if (!r) return;
+            r.addEventListener('input', function () {
+                c.style.setProperty('--pos', r.value + '%');
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            var stack = document.getElementById('player');
+            if (!stack) return;
+            var tracks = [
+                { src: 'audio/track1.mp3', cover: 'img/music-cover-1.jpg', title: 'ВайбКодер', artist: 'ClaudeGPTopencode' },
+                { src: 'audio/track2.mp3', cover: 'img/music-cover-2.jpg', title: 'Только Монику', artist: 'ЦунДере' }
+            ];
+            var audio = document.getElementById('audioEl');
+            var playBtn = document.getElementById('playBtn');
+            var playIcon = document.getElementById('playIcon');
+            var prevBtn = document.getElementById('prevBtn');
+            var nextBtn = document.getElementById('nextBtn');
+            var repeatBtn = document.getElementById('repeatBtn');
+            var seekBar = document.getElementById('seekBar');
+            var seekFill = document.getElementById('seekFill');
+            var curTime = document.getElementById('curTime');
+            var durTime = document.getElementById('durTime');
+            var frontCover = document.getElementById('frontCover');
+            var frontTitle = document.getElementById('frontTitle');
+            var frontArtist = document.getElementById('frontArtist');
+            var backCover = document.getElementById('backCover');
+            var backTitle = document.getElementById('backTitle');
+            var backArtist = document.getElementById('backArtist');
+            var idx = 0, repeat = false;
+
+            function fmt(sec) {
+                if (!isFinite(sec)) return '--:--';
+                sec = Math.max(0, Math.floor(sec));
+                var m = Math.floor(sec / 60), ss = sec % 60;
+                return m + ':' + (ss < 10 ? '0' : '') + ss;
+            }
+            function setIcon() {
+                playIcon.className = audio.paused ? 'ph-fill ph-play' : 'ph-fill ph-pause';
+                playBtn.setAttribute('aria-label', audio.paused ? 'Слушать трек' : 'Пауза');
+            }
+            function load(i, autoplay) {
+                idx = (i + tracks.length) % tracks.length;
+                var t = tracks[idx], nx = tracks[(idx + 1) % tracks.length];
+                audio.src = t.src;
+                frontCover.src = t.cover;
+                frontTitle.textContent = t.title;
+                if (frontArtist) frontArtist.textContent = t.artist;
+                backCover.src = nx.cover;
+                backTitle.textContent = nx.title;
+                if (backArtist) backArtist.textContent = nx.artist;
+                seekFill.style.width = '0%';
+                curTime.textContent = '0:00';
+                durTime.textContent = '--:--';
+                seekBar.setAttribute('aria-valuenow', '0');
+                if (autoplay) { audio.play().catch(function () {}); }
+                setIcon();
+            }
+            playBtn.addEventListener('click', function () {
+                if (audio.paused) { audio.play().catch(function () {}); } else { audio.pause(); }
+            });
+            prevBtn.addEventListener('click', function () { load(idx - 1, !audio.paused); });
+            nextBtn.addEventListener('click', function () { load(idx + 1, !audio.paused); });
+            repeatBtn.addEventListener('click', function () {
+                repeat = !repeat;
+                repeatBtn.classList.toggle('is-on', repeat);
+            });
+            audio.addEventListener('play', setIcon);
+            audio.addEventListener('pause', setIcon);
+            audio.addEventListener('loadedmetadata', function () { durTime.textContent = fmt(audio.duration); });
+            audio.addEventListener('timeupdate', function () {
+                if (audio.duration) {
+                    var pc = (audio.currentTime / audio.duration) * 100;
+                    seekFill.style.width = pc + '%';
+                    seekBar.setAttribute('aria-valuenow', String(Math.round(pc)));
+                }
+                curTime.textContent = fmt(audio.currentTime);
+            });
+            audio.addEventListener('ended', function () {
+                if (repeat) { audio.currentTime = 0; audio.play().catch(function () {}); }
+                else load(idx + 1, true);
+            });
+            function seekTo(clientX) {
+                if (!audio.duration) return;
+                var r = seekBar.getBoundingClientRect();
+                var ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+                audio.currentTime = ratio * audio.duration;
+            }
+            seekBar.addEventListener('click', function (e) { seekTo(e.clientX); });
+            seekBar.addEventListener('keydown', function (e) {
+                if (!audio.duration) return;
+                if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); e.preventDefault(); }
+                else if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
+                else if (e.key === 'Home') { audio.currentTime = 0; e.preventDefault(); }
+                else if (e.key === 'End') { audio.currentTime = audio.duration; e.preventDefault(); }
+            });
+            load(0, false);
+        })();
+    </script>
+    <script>
+        /* Animated night sky: twinkling stars, parallax by mouse, shooting stars. */
+        (function () {
+            var cv = document.getElementById('skyCanvas');
+            if (!cv) return;
+            var ctx = cv.getContext('2d');
+            var W = 0, H = 0, stars = [], shots = [];
+            var mx = 0, my = 0, tx = 0, ty = 0;
+            var nextShot = performance.now() + 2800;
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function seed() {
+                stars = [];
+                var count = Math.max(70, Math.min(190, Math.floor(W * H / 8500)));
+                for (var i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * W,
+                        y: Math.random() * H,
+                        r: 0.6 + Math.random() * 1.5,
+                        ph: Math.random() * Math.PI * 2,
+                        sp: 0.4 + Math.random() * 1.4,
+                        depth: 0.25 + Math.random() * 0.75,
+                        warm: Math.random() < 0.14
+                    });
+                }
+            }
+            function resize() {
+                var dpr = Math.min(2, window.devicePixelRatio || 1);
+                W = cv.clientWidth; H = cv.clientHeight;
+                cv.width = Math.max(1, W * dpr); cv.height = Math.max(1, H * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                seed();
+            }
+            function draw(t) {
+                ctx.clearRect(0, 0, W, H);
+                mx += (tx - mx) * 0.03; my += (ty - my) * 0.03;
+                for (var i = 0; i < stars.length; i++) {
+                    var st = stars[i];
+                    var tw = reduced ? 0.75 : 0.3 + 0.7 * Math.abs(Math.sin(t * 0.001 * st.sp + st.ph));
+                    ctx.globalAlpha = tw;
+                    ctx.fillStyle = st.warm ? '#F0E4C3' : '#E4DBFF';
+                    ctx.beginPath();
+                    ctx.arc(st.x + mx * 22 * st.depth, st.y + my * 14 * st.depth, st.r, 0, 6.3);
+                    ctx.fill();
+                }
+                if (!reduced && t > nextShot) {
+                    shots.push({
+                        x: W * (0.35 + Math.random() * 0.5),
+                        y: H * Math.random() * 0.3,
+                        vx: -(5 + Math.random() * 4),
+                        vy: 2 + Math.random() * 2,
+                        life: 1
+                    });
+                    nextShot = t + 3500 + Math.random() * 5500;
+                }
+                for (var j = shots.length - 1; j >= 0; j--) {
+                    var sh = shots[j];
+                    sh.x += sh.vx; sh.y += sh.vy; sh.life -= 0.012;
+                    if (sh.life <= 0) { shots.splice(j, 1); continue; }
+                    var tx2 = sh.x - sh.vx * 11, ty2 = sh.y - sh.vy * 11;
+                    var g = ctx.createLinearGradient(sh.x, sh.y, tx2, ty2);
+                    g.addColorStop(0, 'rgba(240,228,195,' + (0.9 * sh.life) + ')');
+                    g.addColorStop(1, 'rgba(240,228,195,0)');
+                    ctx.globalAlpha = 1;
+                    ctx.strokeStyle = g;
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(tx2, ty2); ctx.stroke();
+                }
+                ctx.globalAlpha = 1;
+                if (!reduced) requestAnimationFrame(draw);
+            }
+            resize();
+            requestAnimationFrame(draw);
+            window.addEventListener('resize', function () { resize(); if (reduced) draw(0); });
+            window.addEventListener('pointermove', function (e) {
+                tx = (e.clientX / window.innerWidth - 0.5) * 2;
+                ty = (e.clientY / window.innerHeight - 0.5) * 2;
+            }, { passive: true });
+        })();
+    </script>
+</body>
+</html>

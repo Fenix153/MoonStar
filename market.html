@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маркет — MoonStar</title>
+<meta name="description" content="Маркет MoonStar — конфиги для чит-клиента MoonStar от игроков: KillAura, Scaffold, обходы FunTime и HolyWorld. Покупай за баланс или продавай свои."><link rel="canonical" href="https://star.moonstars.workers.dev/market.html">
+<link rel="stylesheet" href="css/fonts/sfpro.css"><link rel="stylesheet" href="css/phicons/bold/style.css"><link rel="stylesheet" href="css/phicons/fill/style.css"><link rel="stylesheet" href="css/rs-header.css"><link rel="stylesheet" href="css/rs-footer.css"><script defer="" src="js/rs-head.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>.overlay{z-index:200}.toast-wrap{z-index:300}</style></head>
+<body>
+
+    
+    <header>
+        <div class="logo">
+            <a href="/" class="logo-text"><img src="img/logo-crystal.png" alt="" fetchpriority="high"><span class="logo-word">Moon<em>Star</em></span></a>
+        </div>
+        <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/market.html">Маркет</a></li>
+            <li><a href="/support.html">Поддержка</a></li>
+            <li><a href="/cabinet.html">Кабинет</a></li>
+        </ul>
+        <div class="header-actions">
+            <span class="pill violet" id="navBal" style="display:none"></span>
+            <span id="who" style="display:none;font-size:13px;color:var(--mut)"></span>
+            <button class="button" onclick="location.href='/cabinet.html'">Кабинет</button>
+            <a class="button" id="adminBtn" href="/admin.html" style="display:none">Админка</a>
+            <button class="button" id="logout" style="display:none" onclick="try{logout()}catch(e){localStorage.removeItem('nc_token');localStorage.removeItem('nc_admin');location.href='/';}">Выйти</button>
+            <button class="open-ul"><i class="ph-bold ph-list"></i></button>
+        </div>
+    </header>
+    <div style="height:96px"></div>
+    <div class="container" style="padding-bottom:60px">
+  <div id="listView">
+    <div class="section" style="padding:46px 0 10px;text-align:center">
+      <div class="sec-title">Маркет конфигов</div>
+      <div class="sec-sub">Покупай готовые конфиги. Выставляй свои — 100% с продажи тебе на баланс.</div>
+    </div>
+    <div class="card" style="margin-bottom:18px"><h3>Выставить конфиг</h3>
+      <p class="hint" id="sellHint">Войди через кабинет, чтобы продавать.</p>
+      <div id="sellForm" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <input id="mTitle" placeholder="Название">
+          <div style="display:flex;gap:8px"><input id="mPrice" type="number" value="0"><span class="hint" style="align-self:center">₽, 0 — бесплатно</span></div>
+        </div>
+        <input id="mDescr" placeholder="Короткое описание">
+        <label class="field-label">Файл конфига (.cfg, .txt, .json — до 200КБ)</label>
+        <input id="mFile" type="file" accept=".cfg,.txt,.json,.yml,.toml,.properties">
+        <p class="hint" id="mFileName"></p>
+        <label class="field-label">Скрины (до 3, JPG/PNG)</label>
+        <input id="mShots" type="file" accept="image/*" multiple>
+        <div id="mPrev" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"></div>
+        <button class="btn btn-acc" style="width:100%;margin-top:12px" onclick="mUpload()">Выставить</button>
+      </div>
+    </div>
+    <div class="grid3" id="mktGrid"></div>
+  </div>
+
+  <div id="detailView" style="display:none;padding-top:30px">
+    <button class="btn btn-sm btn-ghost" onclick="goList()">← Назад к маркету</button>
+    <div class="card" style="margin-top:14px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px" class="detail-grid">
+        <div>
+          <div class="mkt-main" id="dMain"></div>
+          <div class="thumbs" id="dThumbs"></div>
+        </div>
+        <div>
+          <h2 id="dTitle" style="font-family:var(--serif);font-size:30px"></h2>
+          <p class="hint" id="dMeta"></p>
+          <p id="dDescr" style="margin:12px 0;color:var(--mut)"></p>
+          <div class="price" id="dPrice" style="font-size:40px"></div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <button class="btn btn-acc" id="dBuy">Купить</button>
+            <button class="btn" id="dDl">Скачать</button>
+          </div>
+          <p class="hint" id="dNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="lightbox" onclick="if(event.target.id==='lightbox')this.classList.remove('show')"><img id="lbImg" style="max-width:92vw;max-height:90vh;border-radius:16px" alt=""></div>
+
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MoonStar</h3>
+                    <p>© 2026 MoonStar. <br> Все права защищены</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Платформа</h3>
+                    <ul>
+                        <li><a href="/">Главная</a></li>
+                        <li><a href="/market.html">Маркет</a></li>
+                        <li><a href="/support.html">Поддержка</a></li>
+                        <li><a href="/cabinet.html">Кабинет</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Аккаунт</h3>
+                    <ul>
+                        <li><a href="/cabinet.html" id="fLogin">Вход</a></li>
+                        <li><a href="/cabinet.html" id="fSignup">Регистрация</a></li>
+                        <li><a href="/cabinet.html" id="fProfile" style="display:none">Профиль</a></li>
+                        <li><a href="#" id="fLogout" style="display:none">Выйти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="https://t.me/Semen_Dlc" target="_blank" rel="noopener">Телеграм</a></li>
+                        <li><a href="https://discord.gg/yu9VMPaAa" target="_blank" rel="noopener">Дискорд</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+
+
+<script>const T=()=>localStorage['getItem']('nc_token');let ME=null,CLIST=[];function toast(_0x500d28,_0x47db40){let _0x31eb19=document['querySelector']('.toast-wrap');if(!_0x31eb19){_0x31eb19=document['createElement']('div');_0x31eb19['className']='toast-wrap';document['body']['appendChild'](_0x31eb19);}const _0x3e38c2=document['createElement']('div');_0x3e38c2['className']='toast\x20'+(_0x47db40||'');_0x3e38c2['textContent']=_0x500d28;_0x3e38c2['onclick']=()=>{_0x3e38c2['classList']['add']('out');setTimeout(()=>_0x3e38c2['remove'](),0x12c);};_0x31eb19['appendChild'](_0x3e38c2);setTimeout(()=>{_0x3e38c2['classList']['add']('out');setTimeout(()=>_0x3e38c2['remove'](),0x12c);},0xdac);}function bgfx(){return;const _0x22b24f=document['getElementById']('bgfx');if(!_0x22b24f)return;const _0x280999=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion:\x20reduce)')['matches'];if(_0x280999)return;const _0x3d796e=_0x22b24f['getContext']('2d');let _0x2a288b,_0x293d69,_0x389918=[],_0x4e50b7=-0x3e7,_0x59f3f8=-0x3e7;function _0x323dab(){_0x2a288b=_0x22b24f['width']=innerWidth;_0x293d69=_0x22b24f['height']=innerHeight;}_0x323dab();addEventListener('resize',_0x323dab);addEventListener('mousemove',_0x27b1fe=>{_0x4e50b7=_0x27b1fe['clientX'];_0x59f3f8=_0x27b1fe['clientY'];});addEventListener('mouseout',()=>{_0x4e50b7=-0x3e7;_0x59f3f8=-0x3e7;});for(let _0xf013b3=0x0;_0xf013b3<0x46;_0xf013b3++)_0x389918['push']({'x':Math['random']()*innerWidth,'y':Math['random']()*innerHeight,'vx':(Math['random']()-0.5)*0.4,'vy':(Math['random']()-0.5)*0.4,'r':Math['random']()*1.6+0.4});(function _0x540563(){if(!document['hidden']){_0x3d796e['clearRect'](0x0,0x0,_0x2a288b,_0x293d69);for(const _0x2aa35f of _0x389918){_0x2aa35f['x']+=_0x2aa35f['vx'];_0x2aa35f['y']+=_0x2aa35f['vy'];const _0x2606fa=_0x2aa35f['x']-_0x4e50b7,_0x55831f=_0x2aa35f['y']-_0x59f3f8,_0x106e32=Math['hypot'](_0x2606fa,_0x55831f);if(_0x106e32<0x8c&&_0x106e32>0x1){_0x2aa35f['x']+=_0x2606fa/_0x106e32*0.8;_0x2aa35f['y']+=_0x55831f/_0x106e32*0.8;}if(_0x2aa35f['x']<0x0)_0x2aa35f['x']=_0x2a288b;if(_0x2aa35f['x']>_0x2a288b)_0x2aa35f['x']=0x0;if(_0x2aa35f['y']<0x0)_0x2aa35f['y']=_0x293d69;if(_0x2aa35f['y']>_0x293d69)_0x2aa35f['y']=0x0;_0x3d796e['beginPath']();_0x3d796e['arc'](_0x2aa35f['x'],_0x2aa35f['y'],_0x2aa35f['r'],0x0,0x7);_0x3d796e['fillStyle']='rgba(255,255,255,.35)';_0x3d796e['fill']();}_0x3d796e['strokeStyle']='rgba(255,255,255,.07)';_0x3d796e['lineWidth']=0x1;for(let _0x44f390=0x0;_0x44f390<_0x389918['length'];_0x44f390++)for(let _0x5340f4=_0x44f390+0x1;_0x5340f4<_0x389918['length'];_0x5340f4++){const _0x3343c3=_0x389918[_0x44f390],_0x48a2ea=_0x389918[_0x5340f4],_0x1d1f4e=Math['hypot'](_0x3343c3['x']-_0x48a2ea['x'],_0x3343c3['y']-_0x48a2ea['y']);if(_0x1d1f4e<0x82){_0x3d796e['beginPath']();_0x3d796e['moveTo'](_0x3343c3['x'],_0x3343c3['y']);_0x3d796e['lineTo'](_0x48a2ea['x'],_0x48a2ea['y']);_0x3d796e['stroke']();}}}requestAnimationFrame(_0x540563);}());}async function init(){try{bgfx();}catch(_0x1ac583){}const _0x48a603=T();if(_0x48a603){try{const _0x2d5d1a=await(await fetch('/api/me',{'headers':{'Authorization':'Bearer\x20'+_0x48a603}}))['json']();if(_0x2d5d1a['user']){ME=_0x2d5d1a['user'];const _0x208255=document['getElementById']('navBal');_0x208255['style']['display']='inline-block';_0x208255['textContent']='Баланс:\x20'+(ME['balance']||0x0)+'₽';document['getElementById']('sellForm')['style']['display']='block';document['getElementById']('sellHint')['textContent']='Продаешь\x20как\x20'+ME['login']+'.\x20100%\x20с\x20продажи\x20—\x20тебе\x20на\x20баланс.';}}catch(_0x1e82b8){}}route();addEventListener('hashchange',route);}function goList(){location['hash']='';}async function route(){const _0x21e7aa=(location['hash']||'')['replace']('#','');if(!_0x21e7aa){document['getElementById']('listView')['style']['display']='block';document['getElementById']('detailView')['style']['display']='none';loadList();return;}document['getElementById']('listView')['style']['display']='none';document['getElementById']('detailView')['style']['display']='block';openDetail(_0x21e7aa);}async function loadList(){const _0xf4f28b=document['getElementById']('mktGrid');try{const _0x2ec601=await fetch('/api/configs');CLIST=await _0x2ec601['json']();}catch(_0x427b8f){CLIST=[];}if(!CLIST['length']){_0xf4f28b['innerHTML']='<div\x20class=\x22card\x22><h3>Пока\x20пусто</h3><p>Стань\x20первым\x20—\x20выстави\x20конфиг\x20выше.</p></div>';return;}_0xf4f28b['innerHTML']='';CLIST['forEach'](_0xf2217e=>{const _0x470690=document['createElement']('div');_0x470690['className']='card';_0x470690['style']['padding']='0';_0x470690['style']['overflow']='hidden';_0x470690['style']['cursor']='pointer';_0x470690['onclick']=()=>{location['hash']=_0xf2217e['id'];};_0x470690['innerHTML']=(_0xf2217e['cover']?'<img\x20src=\x22'+_0xf2217e['cover']+'\x22\x20class=\x22mkt-cover\x22\x20alt=\x22\x22>':'<div\x20class=\x22mkt-cover\x20mkt-empty\x22>No\x20image</div>')+'<div\x20style=\x22padding:20px\x2022px\x22><div\x20class=\x22price-head\x22><span>'+_0xf2217e['seller']+'</span><span\x20class=\x22tag\x22>'+(_0xf2217e['price']>0x0?_0xf2217e['price']+'₽':'FREE')+'</span></div><h3\x20style=\x22margin:10px\x200\x206px\x22>'+_0xf2217e['title']+'</h3><p\x20style=\x22font-size:13px\x22>Покупок:\x20'+_0xf2217e['sales']+'</p></div>';_0xf4f28b['appendChild'](_0x470690);});}async function openDetail(_0x4ea9d7){const _0x157029=await fetch('/api/configs/'+_0x4ea9d7);if(!_0x157029['ok']){toast('Конфиг\x20не\x20найден','err');goList();return;}const _0x14ee4d=await _0x157029['json']();document['getElementById']('dTitle')['textContent']=_0x14ee4d['title'];document['getElementById']('dMeta')['textContent']='Автор:\x20'+_0x14ee4d['seller']+'\x20•\x20Покупок:\x20'+_0x14ee4d['sales'];document['getElementById']('dDescr')['textContent']=_0x14ee4d['descr']||'';document['getElementById']('dPrice')['textContent']=_0x14ee4d['price']>0x0?_0x14ee4d['price']+'₽':'Бесплатно';const _0x2e4f6f=document['getElementById']('dMain'),_0x1cc8bb=document['getElementById']('dThumbs');const _0x5d4dbf=_0x14ee4d['shots']&&_0x14ee4d['shots']['length']?_0x14ee4d['shots']:_0x14ee4d['cover']?[_0x14ee4d['cover']]:[];_0x2e4f6f['innerHTML']=_0x5d4dbf['length']?'<img\x20src=\x22'+_0x5d4dbf[0x0]+'\x22\x20alt=\x22\x22>':'<div\x20class=\x22mkt-cover\x20mkt-empty\x22>No\x20image</div>';_0x1cc8bb['innerHTML']='';_0x5d4dbf['forEach']((_0x5c0161,_0x42086c)=>{const _0x421c39=document['createElement']('img');_0x421c39['src']=_0x5c0161;_0x421c39['onclick']=()=>{_0x2e4f6f['innerHTML']='<img\x20src=\x22'+_0x5c0161+'\x22\x20alt=\x22\x22>';};_0x421c39['ondblclick']=()=>lb(_0x5c0161);_0x1cc8bb['appendChild'](_0x421c39);if(_0x42086c===0x0){const _0x197155=document['createElement']('div');_0x197155['style']['cssText']='font-size:12px;color:var(--mut);margin-top:6px';_0x197155['textContent']='Клик\x20—\x20смотреть,\x20даблклик\x20—\x20на\x20весь\x20экран';_0x1cc8bb['appendChild'](_0x197155);}});_0x2e4f6f['onclick']=()=>{const _0x154d0b=_0x2e4f6f['querySelector']('img');if(_0x154d0b)lb(_0x154d0b['src']);};const _0x4a24b7=document['getElementById']('dBuy'),_0x32dd9e=document['getElementById']('dDl'),_0xf7717c=document['getElementById']('dNote');_0x4a24b7['style']['display']='none';_0x32dd9e['style']['display']='none';_0xf7717c['textContent']='';if(!ME){_0xf7717c['textContent']='Войди\x20через\x20кабинет,\x20чтобы\x20купить\x20или\x20скачать.';return;}if(_0x14ee4d['price']>0x0&&!_0x14ee4d['owned']){_0x4a24b7['style']['display']='inline-flex';_0x4a24b7['onclick']=()=>mBuy(_0x14ee4d['id']);}else{_0x32dd9e['style']['display']='inline-flex';_0x32dd9e['onclick']=()=>mDl(_0x14ee4d['id'],!!_0x14ee4d['text'],_0x14ee4d['fname'],_0x14ee4d['title'],_0x14ee4d['text']);}}function lb(_0x2770f0){document['getElementById']('lbImg')['src']=_0x2770f0;document['getElementById']('lightbox')['classList']['add']('show');}async function mBuy(_0x3b8927){if(!ME){toast('Сначала\x20войди','err');return;}const _0x310ddb=await fetch('/api/configs/'+_0x3b8927+'/buy',{'method':'POST','headers':{'Authorization':'Bearer\x20'+T()}});const _0x42b87e=await _0x310ddb['json']();if(_0x42b87e['error']){toast(_0x42b87e['error'],'err');return;}toast('Куплено.\x20Скачивай.','ok');openDetail(_0x3b8927);}async function mDl(_0x45370e,_0x3c7c28,_0x1c4b95,_0xf67d90,_0xbdb264){let _0x4102f9=_0xbdb264,_0x1d0682=_0x1c4b95;if(!_0x4102f9){const _0x32d700=await fetch('/api/configs/'+_0x45370e+'/download',{'headers':{'Authorization':'Bearer\x20'+T()}});const _0x540015=await _0x32d700['json']();if(_0x540015['error']){toast(_0x540015['error'],'err');return;}_0x4102f9=_0x540015['text'];_0x1d0682=_0x540015['fname'];}const _0x1c9301=new Blob([_0x4102f9],{'type':'text/plain'});const _0x4cfa00=document['createElement']('a');_0x4cfa00['href']=URL['createObjectURL'](_0x1c9301);_0x4cfa00['download']=_0x1d0682||(_0xf67d90||'config')+'.cfg';_0x4cfa00['click']();toast('Скачано.','ok');}function readFileText(_0x287928){return new Promise((_0x3e2cd1,_0x16c63c)=>{const _0x1aec35=new FileReader();_0x1aec35['onload']=()=>_0x3e2cd1(String(_0x1aec35['result']||''));_0x1aec35['onerror']=_0x16c63c;_0x1aec35['readAsText'](_0x287928);});}function fileToCover(_0x2c8cf2,_0x17fa09,_0x26db94){return new Promise((_0x41981b,_0x308bb1)=>{const _0x1f089c=new Image();_0x1f089c['onload']=()=>{const _0x5ab3d6=Math['min'](0x1,_0x17fa09/_0x1f089c['width']);const _0x26999b=document['createElement']('canvas');_0x26999b['width']=Math['max'](0x1,Math['round'](_0x1f089c['width']*_0x5ab3d6));_0x26999b['height']=Math['max'](0x1,Math['round'](_0x1f089c['height']*_0x5ab3d6));_0x26999b['getContext']('2d')['drawImage'](_0x1f089c,0x0,0x0,_0x26999b['width'],_0x26999b['height']);URL['revokeObjectURL'](_0x1f089c['src']);_0x41981b(_0x26999b['toDataURL']('image/jpeg',_0x26db94));};_0x1f089c['onerror']=_0x308bb1;_0x1f089c['src']=URL['createObjectURL'](_0x2c8cf2);});}let CFG_TEXT='',CFG_NAME='';async function mUpload(){if(!ME){toast('Сначала\x20войди\x20через\x20кабинет','err');return;}const _0x1ba9f8=document['getElementById']('mTitle')['value'],_0x5509ec='',_0x547c53=document['getElementById']('mPrice')['value'];const _0x34fdec=document['getElementById']('mFile')['files'][0x0];let _0x551a7a='',_0x1d2379='';if(_0x34fdec){if(_0x34fdec['size']>0x32000){toast('Файл\x20больше\x20200КБ','err');return;}_0x551a7a=await readFileText(_0x34fdec);_0x1d2379=_0x34fdec['name'];}else{toast('Выбери\x20файл\x20конфига','err');return;}const _0x260a06=[...document['getElementById']('mShots')['files']]['slice'](0x0,0x3);const _0x1b1157=[];for(const _0x5df175 of _0x260a06){try{_0x1b1157['push'](await fileToCover(_0x5df175,0x384,0.82));}catch(_0x3a0e60){}}let _0x3950f5='';if(_0x260a06[0x0]){try{_0x3950f5=await fileToCover(_0x260a06[0x0],0x1e0,0.8);}catch(_0x120bf4){}}const _0x8c3787=await fetch('/api/configs',{'method':'POST','headers':{'Content-Type':'application/json','Authorization':'Bearer\x20'+T()},'body':JSON['stringify']({'title':_0x1ba9f8,'descr':document['getElementById']('mDescr')['value'],'text':_0x551a7a,'price':_0x547c53,'fname':_0x1d2379,'cover':_0x3950f5,'shots':_0x1b1157})});const _0x7ecc1e=await _0x8c3787['json']();if(_0x7ecc1e['error']){toast(_0x7ecc1e['error'],'err');return;}toast('Выставлено.','ok');document['getElementById']('mTitle')['value']='';document['getElementById']('mDescr')['value']='';document['getElementById']('mFile')['value']='';document['getElementById']('mShots')['value']='';document['getElementById']('mPrev')['innerHTML']='';document['getElementById']('mFileName')['textContent']='';goList();loadList();}document['getElementById']('mFile')['addEventListener']('change',_0x28a502=>{const _0x499cd1=_0x28a502['target']['files'][0x0];document['getElementById']('mFileName')['textContent']=_0x499cd1?'Выбран:\x20'+_0x499cd1['name']+'\x20('+Math['round'](_0x499cd1['size']/0x400)+'\x20КБ)':'';});document['getElementById']('mShots')['addEventListener']('change',async _0x3d912d=>{const _0x1ade5d=document['getElementById']('mPrev');_0x1ade5d['innerHTML']='';for(const _0x3e7b66 of[..._0x3d912d['target']['files']]['slice'](0x0,0x3)){try{const _0xa96c13=await fileToCover(_0x3e7b66,0xc8,0.75);const _0x216907=document['createElement']('img');_0x216907['src']=_0xa96c13;_0x216907['style']['cssText']='width:90px;height:60px;object-fit:cover;border-radius:10px;border:1px\x20solid\x20var(--line)';_0x1ade5d['appendChild'](_0x216907);}catch(_0x2f0e08){}}});init();</script>
+<script src="js/toast.js"></script></body></html>

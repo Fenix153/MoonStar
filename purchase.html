@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" href="img/logo-crystal.png" as="image" fetchpriority="high">
+
+    <link rel="stylesheet" href="css/rs-inner.css" data-critical="">
+    <link rel="stylesheet" href="css/rs-header.css" data-critical="">
+    <link rel="stylesheet" href="css/rs-footer.css" data-async="" data-original-media="all" media="print" onload="this.onload=null;this.media='all'">
+
+    <script defer="" src="js/rs-head.js"></script>
+    <link rel="stylesheet" href="css/phicons/bold/style.css"><link rel="stylesheet" href="css/phicons/fill/style.css">
+    
+    <script defer="" src="js/auth.js"></script>
+    
+
+    <title>MoonStar — купить доступ</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html" class="logo-text">
+                <img src="img/logo-crystal.png" alt="" data-lazy="false" fetchpriority="high"><span class="logo-word">Moon<em>Star</em></span>
+            </a>
+        </div>
+
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="purchase.html">Покупка</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+
+        <div class="header-actions">
+            <button onclick="location.href='signup.html'" class="button">Регистрация</button>
+            <button class="open-ul"><i class="ph-bold ph-list"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="main-sect">
+            <div class="page-head">
+                <span class="kicker">Доступ</span>
+                <h1>Купить <em>MoonStar</em></h1>
+                <p>Тарифы от 49 ₽. Оплата автоматически в кабинете — CrystalPay (карта, СБП, QR), CryptoBot (USDT/TON/BTC) или ЮMoney. Доступ открывается сразу после оплаты.</p>
+            </div>
+            <div class="container">
+                <div class="product" data-product="week">
+                    <img src="img/logo-crystal.png" alt="MoonStar">
+                    <div class="text">
+                        <h2>Week — 7 дней</h2>
+                        <p>Цена: 49₽</p>
+                        <a class="funpay-link" href="https://funpay.com/lots/offer?id=84628124" target="_blank" rel="noopener">Купить на FunPay</a>
+                    </div>
+                    <button class="buy">Приобрести</button>
+                </div>
+                <div class="product" data-product="month">
+                    <img src="img/logo-crystal.png" alt="MoonStar">
+                    <div class="text">
+                        <h2>Month — 30 дней</h2>
+                        <p>Цена: 149₽</p>
+                        <a class="funpay-link" href="https://funpay.com/lots/offer?id=84628298" target="_blank" rel="noopener">Купить на FunPay</a>
+                    </div>
+                    <button class="buy">Приобрести</button>
+                </div>
+                <div class="product" data-product="quarter">
+                    <img src="img/logo-crystal.png" alt="MoonStar">
+                    <div class="text">
+                        <h2>90 дней</h2>
+                        <p>Цена: 349₽</p>
+                        <a class="funpay-link" href="https://funpay.com/lots/offer?id=84628484" target="_blank" rel="noopener">Купить на FunPay</a>
+                    </div>
+                    <button class="buy">Приобрести</button>
+                </div>
+                <div class="product" data-product="lifetime">
+                    <img src="img/logo-crystal.png" alt="MoonStar">
+                    <div class="text">
+                        <h2>Beta навсегда</h2>
+                        <p>Цена: 649₽</p>
+                        <a class="funpay-link" href="https://funpay.com/lots/offer?id=84628873" target="_blank" rel="noopener">Купить на FunPay</a>
+                    </div>
+                    <button class="buy">Приобрести</button>
+                </div>
+                <div class="product" data-product="hwid">
+                    <img src="img/logo-crystal.png" alt="MoonStar">
+                    <div class="text">
+                        <h2>Сброс HWID</h2>
+                        <p>Цена: 120₽</p>
+                        <a class="funpay-link" href="https://funpay.com/lots/offer?id=84629117" target="_blank" rel="noopener">Купить на FunPay</a>
+                    </div>
+                    <button class="buy">Приобрести</button>
+                </div>
+            </div>
+        </section>
+        <div class="popup-overlay" id="popup-overlay" style="display:none;">
+            <div class="popup">
+                <button class="popup-close" id="popup-close"></button>
+                <div class="popup-content">
+                    <div class="other">
+                        <img src="img/logo-crystal.png" alt="Товар" class="popup-img" id="popup-img">
+                        <div class="text">
+                            <h2 class="popup-title" id="popup-title"></h2>
+                            <p class="popup-price" id="popup-price"></p>
+                        </div>
+                    </div>
+                    <div class="popup-info">
+                        <div class="promo-row">
+                            <input type="text" class="promo-input" placeholder="Промокод">
+                            <button type="button" class="promo-apply" id="promoApplyBtn">Применить</button>
+                        </div>
+                        <div class="promo-preview" id="promoPreview" style="display:none"></div>
+                        <div class="custom-select-wrapper">
+                            <div class="custom-select" id="custom-select">
+                                <span class="selected">Выберите способ оплаты</span>
+                                <ul class="select-options">
+                                    <li>CrystalPay</li>
+                                    <li>CryptoBot</li>
+                                    <li>С баланса</li>
+                                    <li>FunPay</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="popup-buy" id="popup-buy-btn">Оплатить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MoonStar</h3>
+                    <p>© 2026 MoonStar. <br> Все права защищены</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Платформа</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="purchase.html">Покупка</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Аккаунт</h3>
+                    <ul>
+                        <li><a href="signin.html">Вход</a></li>
+                        <li><a href="signup.html">Регистрация</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="https://t.me/Semen_Dlc">Телеграм</a></li>
+                        <li><a href="https://discord.gg/yu9VMPaAa">Дискорд</a></li>
+                        <li><a href="https://vk.com/rockstarclient">ВКонтакте</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Соглашения</h3>
+                    <ul> 
+                        <li><a href="license.html">Лицензионное соглашение</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function checkAuth() {
+                const token = localStorage.getItem('nc_token');
+                if (!token) {
+                    return false;
+                }
+                return true;
+            }
+            async function checkAuthValid() {
+                if (!checkAuth()) return false;
+                try {
+                    const r = await fetch('/api/me', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('nc_token') } });
+                    if (!r.ok) { localStorage.removeItem('nc_token'); localStorage.removeItem('nc_user'); return false; }
+                    return true;
+                } catch (e) { return true; }
+            }
+
+            function redirectToSignin() {
+                window.location.href = 'signin.html';
+            }
+
+            const popupOverlay = document.getElementById('popup-overlay');
+            let currentProductId = '';
+            let currentOrderId = '', promoAppliedToOrder = false, promoAppliedCode = '';
+            if (!popupOverlay) {
+                console.error('Popup overlay not found');
+                return;
+            }
+
+            const popup = popupOverlay.querySelector('.popup');
+            if (!popup) {
+                console.error('Popup not found');
+                return;
+            }
+
+            function closePopup() {
+                popupOverlay.classList.add('closing');
+                
+                setTimeout(() => {
+                    popupOverlay.style.display = 'none';
+                    popupOverlay.classList.remove('closing');
+                }, 380);
+            }
+
+            document.querySelectorAll('.product .buy').forEach((btn) => {
+                btn.addEventListener('click', async function() {
+                    if (!(await checkAuthValid())) {
+                        redirectToSignin();
+                        return;
+                    }
+                    
+                    const card = btn.closest('.product');
+                    if (!card) {
+                        console.error('Product card not found');
+                        return;
+                    }
+                    currentProductId = card.dataset.product || '';
+                    currentOrderId = ''; promoAppliedToOrder = false; promoAppliedCode = ''; window.__ppChecked = '';
+                    const pi = document.querySelector('.promo-input'); if (pi) pi.value = '';
+                    const pv = document.getElementById('promoPreview'); if (pv) { pv.style.display = 'none'; pv.textContent = ''; }
+                    const ab = document.getElementById('promoApplyBtn'); if (ab) { ab.disabled = false; ab.textContent = 'Применить'; }
+
+                    const img = card.querySelector('img');
+                    const title = card.querySelector('h2');
+                    const price = card.querySelector('p');
+
+                    const popupImg = document.getElementById('popup-img');
+                    const popupTitle = document.getElementById('popup-title');
+                    const popupPrice = document.getElementById('popup-price');
+
+                    if (popupImg && img) popupImg.src = img.src;
+                    if (popupTitle && title) popupTitle.textContent = title.textContent;
+                    if (popupPrice && price) popupPrice.textContent = price.textContent;
+                    
+                    popupOverlay.style.display = 'flex';
+                });
+            });
+
+            const popupClose = document.getElementById('popup-close');
+            if (popupClose) {
+                popupClose.onclick = closePopup;
+            }
+
+            popupOverlay.addEventListener('mousedown', function(e) {
+                if (e.target === this) {
+                    closePopup();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape" && popupOverlay.style.display === 'flex') {
+                    closePopup();
+                }
+            });
+
+            const customSelect = document.getElementById('custom-select');
+            if (customSelect) {
+                const selected = customSelect.querySelector('.selected');
+                const options = customSelect.querySelector('.select-options');
+
+                if (selected && options) {
+                    customSelect.addEventListener('click', function(e) {
+                        customSelect.classList.toggle('open');
+                    });
+
+                    options.querySelectorAll('li').forEach(option => {
+                        option.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            selected.textContent = option.textContent;
+                            customSelect.classList.remove('open');
+                        });
+                    });
+
+                    document.addEventListener('click', function(e) {
+                        if (!customSelect.contains(e.target)) {
+                            customSelect.classList.remove('open');
+                        }
+                    });
+                }
+            }
+
+            const FUNPAY_LINKS = { week: 'https://funpay.com/lots/offer?id=84628124', month: 'https://funpay.com/lots/offer?id=84628298', quarter: 'https://funpay.com/lots/offer?id=84628484', lifetime: 'https://funpay.com/lots/offer?id=84628873', hwid: 'https://funpay.com/lots/offer?id=84629117' };
+            function toast(msg, ok) {
+                let wrap = document.querySelector('.mini-toast-wrap');
+                if (!wrap) { wrap = document.createElement('div'); wrap.className = 'mini-toast-wrap'; document.body.appendChild(wrap); }
+                const el = document.createElement('div');
+                el.className = 'mini-toast ' + (ok ? 'ok' : 'err');
+                el.textContent = msg;
+                wrap.appendChild(el);
+                setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, 3600);
+            }
+            const popupBuyBtn = document.getElementById('popup-buy-btn');
+            const promoApplyBtn = document.getElementById('promoApplyBtn');
+            function authHeaders() { return { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + localStorage.getItem('nc_token') }; }
+            function showPromoPreview(text, ok) {
+                const pv = document.getElementById('promoPreview');
+                if (!pv) return;
+                pv.textContent = text;
+                pv.style.display = 'block';
+                pv.style.color = ok ? 'var(--accent-bright)' : '#F0A3A3';
+            }
+            async function ensureOrder() {
+                if (currentOrderId) return currentOrderId;
+                const r = await fetch('/api/orders/create', { method: 'POST', headers: authHeaders(), body: JSON.stringify({ productId: currentProductId }) });
+                const j = await r.json().catch(() => ({}));
+                if (j.error) throw new Error(j.error);
+                currentOrderId = j.order.id;
+                return currentOrderId;
+            }
+            if (promoApplyBtn) {
+                promoApplyBtn.addEventListener('click', async function() {
+                    if (!(await checkAuthValid())) { redirectToSignin(); return; }
+                    if (!currentProductId) { showPromoPreview('Сначала выберите тариф', false); return; }
+                    const code = (((document.querySelector('.promo-input') || {}).value) || '').trim().toUpperCase();
+                    const inp = document.querySelector('.promo-input');
+                    if (inp) inp.value = code;
+                    if (!code) { showPromoPreview('Введи промокод', false); toast('Введи промокод', false); return; }
+                    if (promoAppliedToOrder && promoAppliedCode === code) { showPromoPreview('Промокод уже применён: оплачивать ' + (document.getElementById('popup-price')?.textContent || ''), true); return; }
+                    promoApplyBtn.disabled = true;
+                    promoApplyBtn.textContent = 'Применяем...';
+                    try {
+                        const orderId = await ensureOrder();
+                        const r = await fetch('/api/orders/promo', { method: 'POST', headers: authHeaders(), body: JSON.stringify({ orderId, code }) });
+                        const j = await r.json().catch(() => ({}));
+                        if (j.error) { showPromoPreview(j.error, false); toast(j.error, false); return; }
+                        promoAppliedToOrder = true;
+                        promoAppliedCode = code;
+                        const saved = j.discountRub || 0;
+                        showPromoPreview('Скидка −' + saved + ' ₽ применена. Оплачивать: ' + j.order.price + ' ₽', true);
+                        toast('Скидка −' + saved + ' ₽ применена. Оплачивать: ' + j.order.price + ' ₽', true);
+                        promoApplyBtn.textContent = 'Применён';
+                    } catch (e) {
+                        showPromoPreview(e.message || 'Сервер недоступен. Попробуй позже.', false);
+                        toast(e.message || 'Сервер недоступен. Попробуй позже.', false);
+                    } finally {
+                        promoApplyBtn.disabled = promoAppliedToOrder;
+                        if (!promoAppliedToOrder) promoApplyBtn.textContent = 'Применить';
+                    }
+                });
+                const promoInp = document.querySelector('.promo-input');
+                if (promoInp) {
+                    promoInp.addEventListener('input', function() {
+                        if (promoAppliedToOrder && promoInp.value.trim().toUpperCase() !== promoAppliedCode) {
+                            promoAppliedToOrder = false;
+                            promoAppliedCode = '';
+                            promoApplyBtn.disabled = false;
+                            promoApplyBtn.textContent = 'Применить';
+                            const pv = document.getElementById('promoPreview');
+                            if (pv) { pv.style.display = 'none'; pv.textContent = ''; }
+                        }
+                    });
+                }
+            }
+            if (popupBuyBtn) {
+                popupBuyBtn.addEventListener('click', async function() {
+                    if (!(await checkAuthValid())) { redirectToSignin(); return; }
+                    if (!currentProductId) { toast('Выберите тариф', false); return; }
+                    const sel = document.querySelector('#custom-select .selected');
+                    const method = sel ? sel.textContent.trim() : '';
+                    if (!method || method === 'Выберите способ оплаты') { toast('Выберите способ оплаты', false); return; }
+                    if (method === 'FunPay') { const link = FUNPAY_LINKS[currentProductId]; if (link) { window.open(link, '_blank'); } else { toast('Ссылка FunPay для этого тарифа скоро появится', false); } return; }
+                    const headers = authHeaders();
+                    popupBuyBtn.disabled = true;
+                    const oldText = popupBuyBtn.textContent;
+                    popupBuyBtn.textContent = 'Создаём счёт...';
+                    try {
+                        const orderId = await ensureOrder();
+                        const promoCode = (((document.querySelector('.promo-input') || {}).value) || '').trim().toUpperCase();
+                        if (promoCode && !promoAppliedToOrder) {
+                            const rp = await fetch('/api/orders/promo', { method: 'POST', headers, body: JSON.stringify({ orderId, code: promoCode }) });
+                            const jp = await rp.json().catch(() => ({}));
+                            if (jp.error) { toast(jp.error, false); return; }
+                            promoAppliedToOrder = true; promoAppliedCode = promoCode;
+                        }
+                        if (method === 'С баланса') {
+                            const r2 = await fetch('/api/orders/pay-balance', { method: 'POST', headers, body: JSON.stringify({ orderId }) });
+                            const j2 = await r2.json().catch(() => ({}));
+                            if (j2.error) { toast(j2.error, false); return; }
+                            toast('Оплачено с баланса. Подписка активна!', true);
+                            document.getElementById('popup-overlay').style.display = 'none';
+                            return;
+                        }
+                        const payUrl = method === 'CryptoBot' ? '/api/pay/cryptobot' : '/api/pay/crystal';
+                        const r2 = await fetch(payUrl, { method: 'POST', headers, body: JSON.stringify({ orderId }) });
+                        const j2 = await r2.json().catch(() => ({}));
+                        if (j2.error) { toast(j2.error, false); return; }
+                        if (j2.url) { location.href = j2.url; }
+                    } catch (e) {
+                        toast(e.message || 'Сервер недоступен. Попробуй позже.', false);
+                    } finally {
+                        popupBuyBtn.disabled = false;
+                        popupBuyBtn.textContent = oldText;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

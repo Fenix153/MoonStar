@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /moder.html
+
+Sitemap: https://star.moonstars.workers.dev/sitemap.xml
