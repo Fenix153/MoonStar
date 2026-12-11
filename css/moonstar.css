@@ -1,0 +1,313 @@
+/* ============================================================
+   MoonStar - lavender night override layer
+   Loaded AFTER the built stylesheet (assets/main-*.css) on the
+   generated pages (buy / features / gallery / install / updates /
+   thanks). Recolours the whole built UI into the MoonStar system:
+   plum surfaces, moonlit lavender, cream crescent marks.
+   ============================================================ */
+
+:root {
+    --bg: #16111F;
+    --bg-2: #1A1428;
+    --surface: rgba(185, 165, 240, .06);
+    --surface-2: rgba(185, 165, 240, .1);
+    --line: rgba(196, 181, 253, .13);
+    --line-2: rgba(196, 181, 253, .28);
+    --white: #F1ECFA;
+    --white-72: rgba(241, 236, 250, .72);
+    --white-55: rgba(241, 236, 250, .55);
+    --white-40: rgba(241, 236, 250, .4);
+    --accent: #B9A5F0;
+    --accent-deep: #7C6BB0;
+    --accent-rgb: 185 165 240;
+    --glow: 185 165 240;
+    --g1: #B9A5F0;
+    --g2: #F0E4C3;
+    --moon-ink: #1C142E;
+}
+
+html, body {
+    background: var(--bg);
+}
+
+body {
+    background:
+        radial-gradient(1100px 700px at 88% -12%, rgba(185, 165, 240, .11), transparent 60%),
+        radial-gradient(rgba(205, 189, 247, .35) 1px, transparent 1.4px),
+        #16111F;
+    background-size: auto, 230px 230px, auto;
+    background-repeat: no-repeat;
+}
+
+body.no-webgl {
+    background:
+        radial-gradient(110% 85% at 70% -10%, #241B38 0%, transparent 55%),
+        radial-gradient(80% 65% at 10% 100%, #1C1428 0%, transparent 55%),
+        #16111F;
+}
+
+::selection {
+    background: #CDBDF7;
+    color: var(--moon-ink);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    background: #16111F;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3A2E55;
+    border: 3px solid #16111F;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #55427E;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* header + brand */
+
+.hdr {
+    background: linear-gradient(180deg, rgba(31, 24, 47, .88), rgba(22, 17, 31, .72));
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-size: 1.05rem;
+    letter-spacing: -.01em;
+}
+
+.brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: #241B38 url("../img/logo-moonstar.svg") center / cover no-repeat;
+    box-shadow: 0 0 14px rgba(185, 165, 240, .35);
+    animation: none;
+    flex: 0 0 auto;
+}
+
+.nav a.is-active {
+    background: rgba(185, 165, 240, .16);
+    color: #fff;
+}
+
+.nav a:hover {
+    background: rgba(185, 165, 240, .09);
+}
+
+/* buttons */
+
+.btn-primary {
+    background: linear-gradient(180deg, #D3C6F8, #B9A5F0);
+    border-color: rgba(211, 198, 248, .65);
+    color: var(--moon-ink);
+    font-weight: 600;
+    box-shadow: 0 12px 28px -12px rgba(185, 165, 240, .6);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(180deg, #DCCFFA, #C3B2F2);
+}
+
+.btn-primary::after {
+    display: none;
+}
+
+.btn-ghost {
+    background: rgba(185, 165, 240, .05);
+    border-color: var(--line-2);
+}
+
+.btn-ghost:hover {
+    background: rgba(185, 165, 240, .11);
+}
+
+.skip {
+    background: #CDBDF7;
+    color: var(--moon-ink);
+}
+
+/* type accents: solid lavender serif italic instead of gradient text */
+
+h1 em, h2 em {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 500;
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: #CDBDF7;
+    animation: none;
+}
+
+.kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #CDBDF7;
+}
+
+.kicker::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #F0E4C3;
+    box-shadow: inset -3px 0 0 0 #16111F;
+    flex: 0 0 auto;
+}
+
+.price {
+    background: none;
+    color: #F1ECFA;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+}
+
+.err {
+    background: none;
+    color: #CDBDF7;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+}
+
+.ph-link {
+    color: #CDBDF7;
+}
+
+/* surfaces */
+
+.card {
+    background: linear-gradient(180deg, #271E3D, #201830);
+    border-color: var(--line);
+}
+
+.hero-panel {
+    background: linear-gradient(160deg, #2A2142, #1D162E 62%);
+    border-color: var(--line-2);
+    animation: none;
+}
+
+.hero-panel::before {
+    background: radial-gradient(circle, rgba(185, 165, 240, .28), transparent 65%);
+}
+
+.g-item {
+    background: #201830;
+    border-color: var(--line);
+}
+
+.g-art {
+    background:
+        radial-gradient(80% 80% at 25% 20%, rgba(185, 165, 240, .16), transparent 60%),
+        linear-gradient(165deg, #2A2142, #1A1428 70%);
+}
+
+.g-art::after {
+    background-image:
+        linear-gradient(rgba(196, 181, 253, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196, 181, 253, .06) 1px, transparent 1px);
+}
+
+.lb-box {
+    background: #201830;
+    border-color: var(--line-2);
+}
+
+.lb-media {
+    background: #16111F;
+}
+
+.steps li {
+    background: linear-gradient(180deg, #271E3D, #201830);
+    border-color: var(--line);
+}
+
+.step-n, .feat-icon {
+    background: rgba(185, 165, 240, .14);
+    color: #CDBDF7;
+    border: 1px solid var(--line);
+}
+
+.chip {
+    background: rgba(185, 165, 240, .05);
+    border-color: var(--line-2);
+}
+
+.dot {
+    background: #CDBDF7;
+}
+
+.table th, .table td {
+    border-top-color: var(--line);
+}
+
+.upd {
+    border-left-color: var(--line-strong);
+}
+
+.upd::before {
+    background: #CDBDF7;
+    box-shadow: 0 0 0 4px rgba(185, 165, 240, .18), 0 0 12px rgba(185, 165, 240, .5);
+}
+
+.status--work {
+    color: #CDBDF7;
+    border-color: rgba(185, 165, 240, .45);
+}
+
+.pay-note {
+    background: rgba(185, 165, 240, .08);
+    border-color: rgba(185, 165, 240, .45);
+}
+
+.note-flag {
+    background: rgba(185, 165, 240, .08);
+    border-left-color: var(--accent);
+}
+
+details.faq {
+    border-top-color: var(--line);
+}
+
+details.faq summary:hover {
+    color: #CDBDF7;
+}
+
+/* footer with giant wordmark */
+
+.ftr {
+    background: linear-gradient(180deg, transparent, rgba(10, 6, 20, .7));
+    border-top-color: var(--line);
+    overflow: hidden;
+}
+
+.ftr::after {
+    content: "MoonStar";
+    display: block;
+    font-size: clamp(58px, 10.5vw, 150px);
+    font-weight: 700;
+    line-height: .92;
+    letter-spacing: -.03em;
+    text-align: center;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(185, 165, 240, .15);
+    user-select: none;
+    pointer-events: none;
+    padding-bottom: 18px;
+}
+
+.ftr-links a:hover {
+    color: #CDBDF7;
+}
+
+.vignette {
+    background: radial-gradient(115% 80% at 50% 15%, transparent 45%, rgba(22, 17, 31, .62) 100%);
+}

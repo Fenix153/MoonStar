@@ -1,0 +1,56 @@
+/* ============================================================
+   MoonStar - auth pages adaptive
+   ============================================================ */
+
+@media (max-width: 720px) {
+    .main-sect {
+        padding: 100px 18px 48px;
+    }
+
+    .form-container {
+        padding: 30px 24px;
+    }
+
+    .text h2 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 520px) {
+    .form-container {
+        width: 100%;
+        padding: 26px 18px;
+    }
+
+    .form .input-group {
+        width: 100%;
+    }
+
+    .form .input-wrapper {
+        width: 100%;
+    }
+
+    .text p {
+        font-size: 13px;
+    }
+
+    .text p br {
+        display: none;
+    }
+}
+
+/* Share */
+
+@media (max-width: 540px) {
+    .buttons {
+        width: 100%;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+
+    .form-container img {
+        max-width: 100px;
+    }
+}

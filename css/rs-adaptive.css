@@ -1,0 +1,30 @@
+/* ============================================================
+   MoonStar - cross-page adaptive helpers
+   Landing page breakpoints live in rs-rockstar-index.css
+   ============================================================ */
+
+:root {
+    --text-color: rgba(241, 236, 250, .9);
+    --text-other-color: rgba(241, 236, 250, .7);
+    --text-desc: #A99BC4;
+}
+
+@media (max-width: 1400px) {
+    .other-text br {
+        display: none;
+    }
+}
+
+@media (max-width: 990px) {
+    .main-sect {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+
+@media (max-width: 750px) {
+    .server-events p br,
+    .music-text p br {
+        display: none;
+    }
+}

@@ -1,0 +1,84 @@
+/* Generated for CyotekWebCopy v1.9 on  */
+@font-face {
+     font-family: "SF Pro Display";
+     src: url("../../Fonts/SFProDisplay/273ebfe95dfcbc877132c6bde749f8dc853d61dd4573d7ec20dd3b41deaea1f3.eot");
+     src: url("../../Fonts/SFProDisplay/5e4509d3e53b2e3faf7874bf6078aaf0d86ba9d6a8ec3079cc872b7b1d4b338b.woff2") format("woff2"),
+          url("../../Fonts/SFProDisplay/ae1a54b22d92bba5fdebb140b4e3994e04a11eb0e59e66f38edcbc280df9d928.woff") format("woff"),
+          url("../../Fonts/SFProDisplay/716e5d506f0f84cdd5a96c531860fe020e7e78413213eb526edac79c1e591269.ttf") format("truetype");
+     font-weight: 100;
+     font-style: normal;
+}
+@font-face {
+     font-family: "SF Pro Display";
+     src: url("../../Fonts/SFProDisplay/4d1db75390352fae929c3d5ea36c6e6c528911c1dbe2c417e7b78327b54647ec.eot");
+     src: url("../../Fonts/SFProDisplay/9750654d035b4d4d577ab1db20918077ad19a76bba8a65e6e690802912c3d82f.woff2") format("woff2"),
+          url("../../Fonts/SFProDisplay/44cf96da4547eedce00f52e9e9a717fe4432653dafa2a2e078cbe604dd0666b9.woff") format("woff"),
+          url("../../Fonts/SFProDisplay/95747e19422dcec8d8a4732f607c5a8654328f508627d153ca007e9330a85336.ttf") format("truetype");
+     font-weight: 200;
+     font-style: normal;
+}
+@font-face {
+     font-family: "SF Pro Display";
+     src: url("../../Fonts/SFProDisplay/eaf8ad7721b29fcb36375def7f247b2ae004fe6762c739ebe1b35107dbecebf1.eot");
+     src: url("../../Fonts/SFProDisplay/104802c6c6dc7a3d84d629a79b78046847a9cc8caac8f73ea07e2dddfb5e31ce.woff2") format("woff2"),
+          url("../../Fonts/SFProDisplay/5b733b4108828ff06692c07e42ec7ea09ac0101ab62b5b182b78cf0a9f4fb1ae.woff") format("woff"),
+          url("../../Fonts/SFProDisplay/87d071c653ae3d54610f0748d50418aa779a2f63e5de97e0f5d66d967bc968d6.ttf") format("truetype");
+     font-weight: 300;
+     font-style: normal;
+}
+@font-face {
+     font-family: "SF Pro Display";
+     src: url("../../Fonts/SFProDisplay/32e1b0a8a223529c70ab891a547156e6bd3eb31a3c74d66bb1ae0349c26bdaf8.eot");
+     src: url("../../Fonts/SFProDisplay/5bc1142d5fc993d2ec21a8fa93a17718818e8172dffc649b7d8a3ab459cfbf9c.woff2") format("woff2"),
+          url("../../Fonts/SFProDisplay/5f1a93505b735010ff920d2303dbb1441af53276fe50a9300c865ffb55499201.woff") format("woff"),
+          url("../../Fonts/SFProDisplay/fe5ff5f484e03e3d9d53f75675d52370708aed4c817eeefe32357bb6b2c6bcd8.ttf") format("truetype");
+     font-weight: 400;
+     font-style: normal;
+}
+@font-face {
+     font-family: "SF Pro Display";
+     src: url("../../Fonts/SFProDisplay/a92711e7ef0475ce22e6cb3bd0df74fb6eec77c0ab5f52d8dc8ace0ed37b74c2.eot");
+     src: url("../../Fonts/SFProDisplay/b8da67821e588e3ee5516083d99f1d9907c23a24fcb52dfb3c57cd38924dcef7.woff2") format("woff2"),
+          url("../../Fonts/SFProDisplay/671302fe3d8375e40d21a892653aaed265c09a3480202aac49b27d3e43171b35.woff") format("woff"),
+          url("../../Fonts/SFProDisplay/5d1423c958ca2ecfe2815bc663132b6e6c4680da56922e072940872f864e12a7.ttf") format("truetype");
+     font-weight: 500;
+     font-style: normal;
+}
+@font-face {
+     font-family: "SF Pro Display";
+     src: url("../../Fonts/SFProDisplay/3eba5a0998492065737e863ea3c1b313efcf202bcd5622fdb69e90d9e8353dc9.eot");
+     src: url("../../Fonts/SFProDisplay/e80a61b2cbc6d6b3b3ed8b50bcd8f6a89f8f5b69460e03f47defe0554c3220d2.woff2") format("woff2"),
+          url("../../Fonts/SFProDisplay/e0c0fcac8a4418ec5998a25cfb55d338a29a0470981834f220268866c857da11.woff") format("woff"),
+          url("../../Fonts/SFProDisplay/95e6c5ff631c0c6b064b61b8659ba017c1f479ebaf52c74006a92d2560252357.ttf") format("truetype");
+     font-weight: 600;
+     font-style: normal;
+}
+@font-face {
+     font-family: "SF Pro Display";
+     src: url("../../Fonts/SFProDisplay/f2c9505e2d39c2d2516b95530947123ba9338a43fa162f520912cfa0bc2b0924.eot");
+     src: url("../../Fonts/SFProDisplay/32b6db04338d853de4148e775afcacadfb2d0bd3e8f10192916f6688f34c6005.woff2") format("woff2"),
+          url("../../Fonts/SFProDisplay/6dfdc4e5b62e176e3dd5bae611998d1d768acfe4c772fb854de395f20c3183b5.woff") format("woff"),
+          url("../../Fonts/SFProDisplay/b3510b59711babb6cb36bd68ef389e1fa735531dada8496802621c2f64170f46.ttf") format("truetype");
+     font-weight: 700;
+     font-style: normal;
+}
+@font-face {
+     font-family: "SF Pro Display";
+     src: url("../../Fonts/SFProDisplay/eba11e61bdbd9aa7229542691a20b26e0903fde62e17eb5ba85706660669d683.eot");
+     src: url("../../Fonts/SFProDisplay/9c8773b18df092674df6b952c940fdc72cb66c5b6f408851e66866e72743df56.woff2") format("woff2"),
+          url("../../Fonts/SFProDisplay/602a4bb29bf1d21f43d75e223a7fbaab6e56a7ad677fa5a4b305bb434ea45879.woff") format("woff"),
+          url("../../Fonts/SFProDisplay/7feb68f73701528d7641dfb12ff228eac94d56ba4bf32f24e0a1b9e9e1790816.ttf") format("truetype");
+     font-weight: 800;
+     font-style: normal;
+}
+@font-face {
+     font-family: "SF Pro Display";
+     src: url("../../Fonts/SFProDisplay/01cf26347da39fb497147eabab8035ad06984087505585ff94a3f62b4fda7c30.eot");
+     src: url("../../Fonts/SFProDisplay/7c60d03415a0dafaba510d4fe6a06ff74a049450351dc9ed1a305d0f9bff90e3.woff2") format("woff2"),
+          url("../../Fonts/SFProDisplay/afd5aa29e45ea3dff706da7cf2a6eb39e5553cbb98bef6b33a9a54a25cdb2b3d.woff") format("woff"),
+          url("../../Fonts/SFProDisplay/72610209355653e92bab512d339c514a1fef51fc1ea34b9522516f77a18342d0.ttf") format("truetype");
+     font-weight: 900;
+     font-style: normal;
+}
+/* CACHED: 2025-08-10T00:00:02+00:00 */
+/* Powered by FontServer.ir */

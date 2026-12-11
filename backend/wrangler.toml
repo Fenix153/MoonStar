@@ -1,0 +1,27 @@
+name = "star"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+# Физическое имя уже созданной базы Cloudflare. На бренд сайта не влияет.
+database_name = "nightcore"
+database_id = "c93fc39d-c091-4c24-8363-1765a0679c34"
+
+[assets]
+directory = "./site-from-backup"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+# Облако (чат / ЛС / присутствие): один глобальный узел ChatHub
+[[durable_objects.bindings]]
+name = "CHAT"
+class_name = "ChatHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatHub"]
+
+[triggers]
+crons = ["* * * * *"]
